@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فارس — متاجر إلكترونية ومنصات ويب | Fares — E-commerce Stores &amp; Web Platforms</title>
+<meta name="description" content="فارس يبني متاجر إلكترونية ومنصات ويب ومنتجات رقمية للعلامات في السعودية ومصر. Fares builds e-commerce stores, web platforms and digital products.">
+<meta property="og:title" content="فارس — Fares Portfolio">
+<meta property="og:description" content="متاجر إلكترونية • منصات ويب • منتجات رقمية — E-commerce stores • Web platforms • Digital products">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zitypay-sys.github.io/fares-portfolio/fares-portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a09; --ink:#111110; --white:#f7f4ee; --paper:#f7f4ee;
+  --gray:#8b877e; --gray-dark:#3a3833; --gold:#c9a24b; --gold-bright:#e3bc5e;
+  --wa:#22c15e; --line:rgba(247,244,238,.14);
+  --kufi:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;
+  --sans:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --serif:"Playfair Display",Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);overflow-x:hidden;line-height:1.7}
+::selection{background:var(--gold);color:#141005}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+section{scroll-margin-top:92px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+
+/* ---------- header ---------- */
+header{position:fixed;inset-inline:0;top:0;z-index:60;transform:translateY(-110%);transition:transform .45s cubic-bezier(.22,1,.36,1);
+  background:rgba(10,10,9,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.show{transform:none}
+.header-in{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{font-family:var(--kufi);font-weight:800;font-size:1.25rem;white-space:nowrap}
+.logo .ast{color:var(--gold)}
+nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+nav a{padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;font-size:.95rem;color:#d8d3c8;border-radius:999px}
+nav a:hover,nav a.active{color:var(--gold-bright)}
+.lang-btn{min-height:44px;padding:8px 18px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold-bright);
+  font-family:var(--sans);font-size:.95rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.lang-btn:hover{background:var(--gold);color:#141005}
+@media(max-width:640px){nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:96px 0 64px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 45% at 78% 8%,rgba(201,162,75,.20),transparent 65%),
+  radial-gradient(45% 35% at 8% 95%,rgba(201,162,75,.10),transparent 60%)}
+.hero .wrap{position:relative}
+.hero-top{display:flex;justify-content:space-between;gap:16px;color:var(--gray);font-size:.9rem;letter-spacing:.08em;margin-bottom:2vh;flex-wrap:wrap}
+.hero-name{font-family:var(--kufi);font-weight:800;font-size:clamp(5rem,28vw,20rem);line-height:1.15;color:var(--white);white-space:nowrap}
+@media(max-width:640px){.hero-top .mid{display:none}}
+html[lang="en"] .hero-name{font-family:var(--serif);font-size:clamp(4.5rem,17vw,13rem);letter-spacing:.02em;line-height:1.05}
+.hero-portfolio{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,6.2vw,3.6rem);letter-spacing:.42em;color:var(--gold-bright);margin-top:1vh}
+.hero-roles{margin-top:3.5vh;font-size:clamp(1rem,2.6vw,1.3rem);color:#ddd8cd;letter-spacing:.04em}
+.hero-roles .dot{color:var(--gold);padding-inline:6px}
+.hero-row{display:flex;align-items:center;gap:22px;margin-top:5vh;flex-wrap:wrap}
+.scroll-btn{width:76px;height:76px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold-bright);
+  transition:background .3s,color .3s,transform .3s}
+.scroll-btn:hover{background:var(--gold);color:#141005;transform:translateY(4px)}
+.scroll-btn svg{width:28px;height:28px}
+html[dir="rtl"] .scroll-btn svg{transform:scaleX(-1)}
+.hero-note{color:var(--gray);max-width:34ch;font-size:1rem}
+
+/* ---------- salam / fan ---------- */
+.salam{padding:12vh 0 8vh;overflow:hidden}
+.salam h2{font-family:var(--kufi);font-weight:800;font-size:clamp(3rem,13vw,9.5rem);line-height:1.25;text-align:center}
+html[lang="en"] .salam h2{font-family:var(--serif);font-size:clamp(2.6rem,9vw,7rem)}
+.salam h2 .ast{color:var(--gold)}
+.fan{position:relative;height:min(560px,118vw);margin-top:5vh}
+.fan-card{position:absolute;left:50%;top:0;width:min(300px,62vw);aspect-ratio:3/4.1;border-radius:18px;overflow:hidden;
+  border:1px solid rgba(201,162,75,.45);box-shadow:0 30px 60px rgba(0,0,0,.55);
+  transform:translateX(-50%) rotate(0deg);transition:transform 1.1s cubic-bezier(.22,1,.36,1);background:var(--ink)}
+.fan-card img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.fan-card.portrait img{object-position:center 32%}
+.fan-card .tag{position:absolute;inset-inline-start:12px;bottom:12px;background:rgba(10,10,9,.78);color:var(--white);
+  padding:6px 14px;border-radius:999px;font-size:.85rem;border:1px solid var(--line)}
+.fan-card.typo{display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(160deg,#171512,#0d0c0a)}
+.fan-card.typo .big{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--gold-bright);line-height:1.15}
+.fan-card.typo .small{color:var(--gray);margin-top:10px;font-size:.95rem}
+.fc1{z-index:1}.fc2{z-index:2}.fc4{z-index:2}.fc3{z-index:3}
+.fan.open .fc1{transform:translateX(-118%) rotate(-11deg) translateY(26px)}
+.fan.open .fc2{transform:translateX(-72%) rotate(-4deg)}
+.fan.open .fc3{transform:translateX(-28%) rotate(4deg)}
+.fan.open .fc4{transform:translateX(18%) rotate(11deg) translateY(26px)}
+@media(max-width:640px){
+  .fan.open .fc1{transform:translateX(-96%) rotate(-10deg) translateY(20px)}
+  .fan.open .fc2{transform:translateX(-68%) rotate(-3deg)}
+  .fan.open .fc3{transform:translateX(-32%) rotate(3deg)}
+  .fan.open .fc4{transform:translateX(-4%) rotate(10deg) translateY(20px)}
+}
+
+/* ---------- about ---------- */
+.about{padding:10vh 0}
+.about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,6vw,80px);align-items:center}
+.about p.big{font-size:clamp(1.5rem,3.6vw,2.5rem);line-height:1.65;font-weight:500}
+.about p.big .gold{color:var(--gold-bright)}
+.about p.sub{margin-top:26px;color:#cfc9bc;font-size:1.08rem;max-width:56ch}
+.about-photo{border-radius:20px;overflow:hidden;border:1px solid rgba(201,162,75,.4);box-shadow:0 34px 70px rgba(0,0,0,.6)}
+.about-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 34%}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}.about-photo{max-width:420px}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--paper);color:#141310;overflow:hidden;padding:18px 0;direction:ltr}
+.marquee-track{display:flex;gap:0;width:max-content;animation:mq 22s linear infinite}
+.marquee span{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,5vw,3.2rem);letter-spacing:.06em;white-space:nowrap;padding-inline-end:28px}
+.marquee .ast{color:var(--gold);font-family:var(--sans)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- work ---------- */
+.work{padding:9vh 0 11vh}
+.work-item{border-top:1px solid var(--line);padding:34px 0}
+.work-item:last-child{border-bottom:1px solid var(--line)}
+.work-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.work-name{font-family:var(--kufi);font-weight:700;font-size:clamp(2.1rem,7.5vw,5rem);line-height:1.3;color:#55524b;transition:color .4s}
+html[lang="en"] .work-name{font-family:var(--serif)}
+.work-item.active .work-name,.work-item:hover .work-name{color:var(--white)}
+.work-kind{color:var(--gold-bright);font-size:.95rem;border:1px solid rgba(201,162,75,.5);border-radius:999px;padding:4px 14px;white-space:nowrap}
+.work-body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,64px);margin-top:14px;align-items:start}
+.work-desc{color:#cfc9bc;font-size:1.08rem;max-width:52ch}
+.work-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;color:var(--gold-bright);font-weight:600;border-bottom:1px solid var(--gold)}
+.work-preview{border-radius:16px;overflow:hidden;border:1px solid var(--line);opacity:.35;transform:scale(.97);transition:opacity .5s,transform .5s;background:var(--ink)}
+.work-item.active .work-preview,.work-item:hover .work-preview{opacity:1;transform:none}
+.work-preview img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.work-preview.typo{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(150deg,#191611,#0d0c0a)}
+.work-preview.typo .big{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:var(--gold-bright)}
+.work-preview.typo .small{color:var(--gray)}
+.badge{display:inline-block;margin-top:10px;font-size:.82rem;color:#141005;background:var(--gold);border-radius:999px;padding:3px 12px;font-weight:600}
+@media(max-width:760px){.work-body{grid-template-columns:1fr}}
+
+/* ---------- experience (white sheet) ---------- */
+.exp{background:var(--paper);color:#171611;border-radius:36px 36px 0 0;padding:9vh 0}
+.exp h2,.services h2,.contact h2{font-family:var(--kufi);font-weight:800;font-size:clamp(2.4rem,8vw,5rem);line-height:1.3}
+html[lang="en"] .exp h2,html[lang="en"] .services h2,html[lang="en"] .contact h2{font-family:var(--serif)}
+.exp-list{margin-top:5vh}
+.exp-row{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;padding:26px 0;border-top:1px solid rgba(20,19,16,.14)}
+.exp-row:last-child{border-bottom:1px solid rgba(20,19,16,.14)}
+.exp-role{font-weight:700;font-size:1.2rem}
+.exp-what{color:#4c483f}
+@media(max-width:640px){.exp-row{grid-template-columns:1fr;gap:4px}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{border:1px solid rgba(20,19,16,.3);border-radius:999px;padding:9px 18px;font-size:.98rem;background:transparent}
+.exp h3{margin-top:6vh;font-family:var(--kufi);font-size:1.4rem}
+
+/* ---------- services ---------- */
+.services{padding:10vh 0;background:var(--black)}
+.svc-row{display:flex;align-items:center;gap:18px;padding:26px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.svc-row:last-of-type{border-bottom:1px solid var(--line)}
+.svc-row .ast{color:var(--gold);font-size:1.4rem}
+.svc-name{font-family:var(--kufi);font-weight:700;font-size:clamp(1.4rem,4.5vw,2.4rem)}
+html[lang="en"] .svc-name{font-family:var(--serif)}
+.svc-desc{color:var(--gray);margin-inline-start:auto;max-width:38ch}
+@media(max-width:760px){.svc-desc{margin-inline-start:0;width:100%}}
+
+/* ---------- contact ---------- */
+.contact{padding:10vh 0 8vh}
+.contact h2 .gold{color:var(--gold-bright)}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,6vw,72px);margin-top:5vh;align-items:start}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.field label{display:block;margin-bottom:8px;font-weight:600}
+.field{margin-bottom:22px}
+input[type=text],textarea{width:100%;background:#141311;border:1px solid var(--line);border-radius:14px;color:var(--white);
+  padding:15px 18px;font-family:var(--sans);font-size:1.05rem;min-height:52px}
+textarea{min-height:120px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#7d786c}
+.svc-chips{display:flex;flex-wrap:wrap;gap:10px}
+.svc-chip{min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--white);
+  font-family:var(--sans);font-size:1rem;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.svc-chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#141005;font-weight:700}
+.wa-send{display:inline-flex;align-items:center;gap:12px;background:var(--wa);color:#06280f;font-weight:700;font-size:1.1rem;
+  border:none;border-radius:999px;padding:16px 34px;min-height:56px;cursor:pointer;font-family:var(--sans)}
+.wa-send:hover{filter:brightness(1.07)}
+.wa-send svg{width:24px;height:24px;flex:none}
+.form-hint{color:#e8a13a;margin-top:14px;min-height:1.6em}
+.contact-side{color:#cfc9bc;font-size:1.08rem}
+.contact-side .row{padding:16px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.contact-side .k{color:var(--gray)}
+.contact-side a{color:var(--gold-bright);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:7vh 0 110px;overflow:hidden}
+.footer-name{font-family:var(--kufi);font-weight:800;font-size:clamp(4.5rem,20vw,15rem);line-height:1.2;text-align:center;color:var(--white)}
+html[lang="en"] .footer-name{font-family:var(--serif);font-size:clamp(3.5rem,14vw,11rem)}
+.footer-name .ast{color:var(--gold)}
+.footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--gray);margin-top:3vh;font-size:.95rem}
+
+/* ---------- floating ---------- */
+.float-btns{position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;display:flex;flex-direction:column;gap:12px}
+.float-btn{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);
+  background:rgba(20,19,17,.9);color:var(--white);cursor:pointer;transition:opacity .3s,transform .3s}
+.float-btn.wa{background:var(--wa);color:#06280f;border:none}
+.float-btn svg{width:26px;height:26px}
+#toTop{opacity:0;pointer-events:none;transform:translateY(8px)}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .marquee-track{animation:none}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap header-in">
+    <a class="logo" href="#top"><span data-ar="فارس" data-en="FARES">فارس</span> <span class="ast">✳</span></a>
+    <nav aria-label="Primary">
+      <a href="#about" data-ar="عنّي" data-en="About">عنّي</a>
+      <a href="#work" data-ar="أعمالي" data-en="Work">أعمالي</a>
+      <a href="#experience" data-ar="خبرتي" data-en="Experience">خبرتي</a>
+      <a href="#services" data-ar="خدماتي" data-en="Services">خدماتي</a>
+      <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+    </nav>
+    <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span>© <span data-ar="فارس" data-en="FARES">فارس</span></span>
+        <span class="mid" data-ar="مصر — أعمل مع علامات في السعودية ومصر" data-en="Egypt — working with brands in Saudi Arabia &amp; Egypt">مصر — أعمل مع علامات في السعودية ومصر</span>
+        <span>V.01</span>
+      </div>
+      <h1 class="hero-name" data-ar="فارس" data-en="FARES">فارس</h1>
+      <div class="hero-portfolio">PORTFOLIO</div>
+      <p class="hero-roles">
+        <span data-ar="متاجر إلكترونية" data-en="E-COMMERCE STORES">متاجر إلكترونية</span><span class="dot">•</span><span data-ar="منصات ويب" data-en="WEB PLATFORMS">منصات ويب</span><span class="dot">•</span><span data-ar="منتجات رقمية" data-en="DIGITAL PRODUCTS">منتجات رقمية</span>
+      </p>
+      <div class="hero-row">
+        <a class="scroll-btn" href="#salam" aria-label="Scroll down">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 11v8h-8"/></svg>
+        </a>
+        <p class="hero-note" data-ar="أبني متجرك بهويتك ومنتجاتك الحقيقية — من الفكرة حتى أول طلب." data-en="I build your store with your real identity and products — from idea to first order.">أبني متجرك بهويتك ومنتجاتك الحقيقية — من الفكرة حتى أول طلب.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALAM + FAN -->
+  <section class="salam" id="salam">
+    <div class="wrap">
+      <h2><span data-ar="السلام عليكم" data-en="Hello there">السلام عليكم</span> <span class="ast">✳</span></h2>
+      <div class="fan" id="fan" aria-hidden="true">
+        <div class="fan-card fc1"><img src="trf.jpg" alt=""><span class="tag">TRF Smart Pricing</span></div>
+        <div class="fan-card fc2"><img src="nasaq.jpg" alt=""><span class="tag">NASAQ — نسق</span></div>
+        <div class="fan-card fc3 portrait"><img src="fares-portrait.jpg" alt=""><span class="tag" data-ar="فارس" data-en="Fares">فارس</span></div>
+        <div class="fan-card fc4"><img src="store-model.jpg" alt=""><span class="tag" data-ar="نموذج متجر" data-en="Store model">نموذج متجر</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <p class="big" data-ar-html="أنا فارس. أحوّل المشاريع المنزلية والعلامات الصغيرة إلى <span class=&quot;gold&quot;>متاجر ومنصات رقمية</span> تبيع بثقة — بهوية حقيقية، ومنتجات حقيقية، وطلب يصل صاحب المشروع مباشرة."
+           data-en-html="I'm Fares. I turn home businesses and small brands into <span class=&quot;gold&quot;>digital stores and platforms</span> that sell with confidence — real identity, real products, orders that reach the owner directly.">
+          أنا فارس. أحوّل المشاريع المنزلية والعلامات الصغيرة إلى <span class="gold">متاجر ومنصات رقمية</span> تبيع بثقة — بهوية حقيقية، ومنتجات حقيقية، وطلب يصل صاحب المشروع مباشرة.</p>
+        <p class="sub" data-ar="أسست نسق (NASAQ) استوديو تصميم عربيًا، وبنيت ZityPay منصة متاجر وعروض في مصر، ومنصة TRF Smart Pricing لتسعير المشاريع المنزلية والصغيرة في السعودية. أعمل من مصر مع عملاء في السعودية ومصر."
+           data-en="I founded NASAQ, an Arabic-first design studio, built ZityPay, a stores-and-offers platform in Egypt, and the TRF Smart Pricing platform for home and small businesses in Saudi Arabia. I work from Egypt with clients in Saudi Arabia and Egypt.">
+          أسست نسق (NASAQ) استوديو تصميم عربيًا، وبنيت ZityPay منصة متاجر وعروض في مصر، ومنصة TRF Smart Pricing لتسعير المشاريع المنزلية والصغيرة في السعودية. أعمل من مصر مع عملاء في السعودية ومصر.</p>
+      </div>
+      <figure class="about-photo reveal">
+        <img src="fares-portrait.jpg" data-ar-alt="صورة فارس ببدلة سوداء وقت الغروب" data-en-alt="Portrait of Fares in a black suit at sunset" alt="صورة فارس ببدلة سوداء وقت الغروب">
+      </figure>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="mqTrack"></div>
+  </div>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="wrap">
+      <article class="work-item">
+        <div class="work-head"><h3 class="work-name" dir="ltr">TRF Smart Pricing</h3><span class="work-kind" data-ar="منصة ويب" data-en="Web platform">منصة ويب</span></div>
+        <div class="work-body">
+          <div>
+            <p class="work-desc" data-ar="منصة تسعير للمشاريع المنزلية والصغيرة في السعودية: حاسبة تكاليف وأسعار، متجر جداول إكسل، واشتراكات — بطلب ودفع إلكتروني."
+               data-en="A pricing platform for home and small businesses in Saudi Arabia: cost &amp; price calculator, an Excel-tables store, and subscriptions — with online ordering and payment.">
+              منصة تسعير للمشاريع المنزلية والصغيرة في السعودية: حاسبة تكاليف وأسعار، متجر جداول إكسل، واشتراكات — بطلب ودفع إلكتروني.</p>
+            <a class="work-link" href="https://trfsmart.com" target="_blank" rel="noopener"><span data-ar="زيارة المشروع" data-en="Visit project">زيارة المشروع</span> ↗</a>
+          </div>
+          <div class="work-preview"><img src="trf.jpg" data-ar-alt="لقطة حقيقية من موقع TRF Smart Pricing على الهاتف" data-en-alt="Real screenshot of the TRF Smart Pricing website on mobile" alt="لقطة حقيقية من موقع TRF Smart Pricing على الهاتف" loading="lazy"></div>
+        </div>
+      </article>
+
+      <article class="work-item">
+        <div class="work-head"><h3 class="work-name" dir="ltr">ZityPay</h3><span class="work-kind" data-ar="منصة وتطبيق" data-en="Platform &amp; app">منصة وتطبيق</span></div>
+        <div class="work-body">
+          <div>
+            <p class="work-desc" data-ar="منصة اكتشاف المتاجر والعروض في مصر: متاجر ومطاعم وكافيهات بمنيوهات وأسعار محدّثة، وموقع وتطبيق أندرويد."
+               data-en="A stores-and-offers discovery platform in Egypt: stores, restaurants and cafés with up-to-date menus and prices, on web and Android.">
+              منصة اكتشاف المتاجر والعروض في مصر: متاجر ومطاعم وكافيهات بمنيوهات وأسعار محدّثة، وموقع وتطبيق أندرويد.</p>
+            <a class="work-link" href="https://zitypay.com" target="_blank" rel="noopener"><span data-ar="زيارة المشروع" data-en="Visit project">زيارة المشروع</span> ↗</a>
+          </div>
+          <div class="work-preview"><img src="zitypay.jpg" data-ar-alt="لقطة حقيقية من موقع ZityPay على الهاتف" data-en-alt="Real screenshot of the ZityPay website on mobile" alt="لقطة حقيقية من موقع ZityPay على الهاتف" loading="lazy"></div>
+        </div>
+      </article>
+
+      <article class="work-item">
+        <div class="work-head"><h3 class="work-name"><span data-ar="نسق NASAQ" data-en="NASAQ">نسق NASAQ</span></h3><span class="work-kind" data-ar="استوديو تصميم" data-en="Design studio">استوديو تصميم</span></div>
+        <div class="work-body">
+          <div>
+            <p class="work-desc" data-ar="استوديو تصميم عربي أولًا: متاجر إلكترونية بهوية العميل الحقيقية ومنتجاته، مع لوحة تحكم وطلب عبر واتساب ودفع سعودي."
+               data-en="An Arabic-first design studio: e-commerce stores built with the client's real identity and products, with an admin panel, WhatsApp ordering and Saudi payments.">
+              استوديو تصميم عربي أولًا: متاجر إلكترونية بهوية العميل الحقيقية ومنتجاته، مع لوحة تحكم وطلب عبر واتساب ودفع سعودي.</p>
+            <a class="work-link" href="https://myroehl.com" target="_blank" rel="noopener"><span data-ar="زيارة المشروع" data-en="Visit project">زيارة المشروع</span> ↗</a>
+          </div>
+          <div class="work-preview"><img src="nasaq.jpg" data-ar-alt="لقطة من موقع نسق NASAQ على الهاتف" data-en-alt="Screenshot of the NASAQ website on mobile" alt="لقطة من موقع نسق NASAQ على الهاتف" loading="lazy"></div>
+        </div>
+      </article>
+
+      <article class="work-item">
+        <div class="work-head"><h3 class="work-name" data-ar="متاجر عملاء في السعودية" data-en="Client stores in Saudi Arabia">متاجر عملاء في السعودية</h3><span class="work-kind" data-ar="متاجر إلكترونية" data-en="E-commerce stores">متاجر إلكترونية</span></div>
+        <div class="work-body">
+          <div>
+            <p class="work-desc" data-ar="متاجر لعلامات سعودية في الأثاث والمخابز والحلويات: منتجات وأسعار حقيقية، سلة شراء، وطلب مباشر عبر واتساب."
+               data-en="Stores for Saudi brands in furniture, bakeries and sweets: real products and prices, a cart, and direct WhatsApp ordering.">
+              متاجر لعلامات سعودية في الأثاث والمخابز والحلويات: منتجات وأسعار حقيقية، سلة شراء، وطلب مباشر عبر واتساب.</p>
+            <span class="badge" data-ar="الصورة: نموذج تصميم" data-en="Image: design model">الصورة: نموذج تصميم</span>
+          </div>
+          <div class="work-preview"><img src="store-model.jpg" data-ar-alt="نموذج تصميم متجر إلكتروني فاخر على الهاتف" data-en-alt="Luxury e-commerce store design model on mobile" alt="نموذج تصميم متجر إلكتروني فاخر على الهاتف" loading="lazy"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="exp" id="experience">
+    <div class="wrap">
+      <h2 class="reveal" data-ar="خبرتي" data-en="Experience">خبرتي</h2>
+      <div class="exp-list">
+        <div class="exp-row reveal">
+          <div class="exp-role" data-ar="مؤسس نسق — NASAQ" data-en="Founder, NASAQ">مؤسس نسق — NASAQ</div>
+          <p class="exp-what" data-ar="استوديو تصميم عربي يبني متاجر إلكترونية للعلامات السعودية بهويتها ومنتجاتها الحقيقية." data-en="Arabic-first design studio building e-commerce stores for Saudi brands with their real identity and products.">استوديو تصميم عربي يبني متاجر إلكترونية للعلامات السعودية بهويتها ومنتجاتها الحقيقية.</p>
+        </div>
+        <div class="exp-row reveal">
+          <div class="exp-role" data-ar="مؤسس ZityPay" data-en="Founder, ZityPay">مؤسس ZityPay</div>
+          <p class="exp-what" data-ar="منصة متاجر وعروض في مصر بموقع وتطبيق، ومنيوهات وأسعار محدّثة للمتاجر والمطاعم والكافيهات." data-en="Stores-and-offers platform in Egypt across web and app, with up-to-date menus and prices for stores, restaurants and cafés.">منصة متاجر وعروض في مصر بموقع وتطبيق، ومنيوهات وأسعار محدّثة للمتاجر والمطاعم والكافيهات.</p>
+        </div>
+        <div class="exp-row reveal">
+          <div class="exp-role" data-ar="بناء منصة TRF Smart Pricing" data-en="Built TRF Smart Pricing">بناء منصة TRF Smart Pricing</div>
+          <p class="exp-what" data-ar="منصة تسعير واشتراكات ومتجر جداول للمشاريع المنزلية والصغيرة، من الحاسبة حتى الدفع والتحميل." data-en="Pricing, subscriptions and a tables store for home and small businesses — from calculator to payment and download.">منصة تسعير واشتراكات ومتجر جداول للمشاريع المنزلية والصغيرة، من الحاسبة حتى الدفع والتحميل.</p>
+        </div>
+        <div class="exp-row reveal">
+          <div class="exp-role" data-ar="متاجر لعملاء في السعودية" data-en="Client stores in Saudi Arabia">متاجر لعملاء في السعودية</div>
+          <p class="exp-what" data-ar="متاجر أثاث ومخابز وحلويات بسلة شراء وطلب واتساب ولوحات تحكم يديرها صاحب المشروع بنفسه." data-en="Furniture, bakery and sweets stores with cart, WhatsApp ordering and owner-managed admin panels.">متاجر أثاث ومخابز وحلويات بسلة شراء وطلب واتساب ولوحات تحكم يديرها صاحب المشروع بنفسه.</p>
+        </div>
+      </div>
+      <h3 data-ar="ما أبنيه" data-en="What I build with">ما أبنيه</h3>
+      <div class="chips">
+        <span class="chip" data-ar="متاجر إلكترونية" data-en="E-commerce stores">متاجر إلكترونية</span>
+        <span class="chip" data-ar="لوحات تحكم" data-en="Admin dashboards">لوحات تحكم</span>
+        <span class="chip" data-ar="طلب عبر واتساب" data-en="WhatsApp ordering">طلب عبر واتساب</span>
+        <span class="chip" data-ar="دفع إلكتروني" data-en="Online payments">دفع إلكتروني</span>
+        <span class="chip" data-ar="صفحات هبوط" data-en="Landing pages">صفحات هبوط</span>
+        <span class="chip" data-ar="هوية بصرية للمتجر" data-en="Store visual identity">هوية بصرية للمتجر</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2 class="reveal" data-ar="ماذا أقدّم" data-en="What I do">ماذا أقدّم</h2>
+      <div style="margin-top:5vh">
+        <div class="svc-row reveal"><span class="ast">✳</span><span class="svc-name" data-ar="متجر إلكتروني كامل" data-en="Complete e-commerce store">متجر إلكتروني كامل</span><p class="svc-desc" data-ar="منتجاتك وأسعارك الحقيقية، سلة وطلب ودفع — جاهز للبيع." data-en="Your real products and prices, cart, ordering and payment — ready to sell.">منتجاتك وأسعارك الحقيقية، سلة وطلب ودفع — جاهز للبيع.</p></div>
+        <div class="svc-row reveal"><span class="ast">✳</span><span class="svc-name" data-ar="موقع تعريفي" data-en="Business website">موقع تعريفي</span><p class="svc-desc" data-ar="حضور يليق بعلامتك ويحوّل الزائر إلى عميل يتواصل معك." data-en="A presence worthy of your brand that turns visitors into enquiries.">حضور يليق بعلامتك ويحوّل الزائر إلى عميل يتواصل معك.</p></div>
+        <div class="svc-row reveal"><span class="ast">✳</span><span class="svc-name" data-ar="منصة / لوحة تحكم" data-en="Platform / dashboard">منصة / لوحة تحكم</span><p class="svc-desc" data-ar="تدير منتجاتك وطلباتك ومحتواك بنفسك، بلا اعتماد على أحد." data-en="Manage your products, orders and content yourself — no dependency.">تدير منتجاتك وطلباتك ومحتواك بنفسك، بلا اعتماد على أحد.</p></div>
+        <div class="svc-row reveal"><span class="ast">✳</span><span class="svc-name" data-ar="ربط دفع إلكتروني" data-en="Payment integration">ربط دفع إلكتروني</span><p class="svc-desc" data-ar="مدى وApple Pay وتمارا وتابي لعملائك في السعودية." data-en="Mada, Apple Pay, Tamara and Tabby for your Saudi customers.">مدى وApple Pay وتمارا وتابي لعملائك في السعودية.</p></div>
+        <div class="svc-row reveal"><span class="ast">✳</span><span class="svc-name" data-ar="طلب عبر واتساب" data-en="WhatsApp ordering">طلب عبر واتساب</span><p class="svc-desc" data-ar="طلب العميل يصلك رسالة جاهزة بتفاصيله، بلا تعقيد." data-en="The customer's order reaches you as a ready message, no friction.">طلب العميل يصلك رسالة جاهزة بتفاصيله، بلا تعقيد.</p></div>
+        <div class="svc-row reveal"><span class="ast">✳</span><span class="svc-name" data-ar="إعادة تصميم متجر" data-en="Store redesign">إعادة تصميم متجر</span><p class="svc-desc" data-ar="متجرك الحالي بشكل فاخر سريع يفتح بثقة على الهاتف." data-en="Your current store, rebuilt luxurious and fast on mobile.">متجرك الحالي بشكل فاخر سريع يفتح بثقة على الهاتف.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 class="reveal"><span data-ar="لنتحدث" data-en="Let's talk">لنتحدث</span><span class="gold">.</span></h2>
+      <div class="contact-grid">
+        <form id="waForm" novalidate>
+          <div class="field">
+            <label for="fName" data-ar="اسمك" data-en="Your name">اسمك</label>
+            <input type="text" id="fName" autocomplete="name" data-ar-ph="مثال: سارة — مخبز سارة" data-en-ph="e.g. Sara — Sara Bakery" placeholder="مثال: سارة — مخبز سارة">
+          </div>
+          <div class="field">
+            <label for="fDesc" data-ar="ماذا تحتاج؟" data-en="What do you need?">ماذا تحتاج؟</label>
+            <textarea id="fDesc" data-ar-ph="اكتب باختصار عن مشروعك وما تريد بناءه…" data-en-ph="Briefly describe your business and what you want to build…" placeholder="اكتب باختصار عن مشروعك وما تريد بناءه…"></textarea>
+          </div>
+          <div class="field">
+            <label data-ar="اختر الخدمة" data-en="Pick a service">اختر الخدمة</label>
+            <div class="svc-chips" id="svcChips">
+              <button type="button" class="svc-chip" aria-pressed="false" data-ar="متجر إلكتروني" data-en="E-commerce store">متجر إلكتروني</button>
+              <button type="button" class="svc-chip" aria-pressed="false" data-ar="موقع تعريفي" data-en="Business website">موقع تعريفي</button>
+              <button type="button" class="svc-chip" aria-pressed="false" data-ar="منصة / لوحة تحكم" data-en="Platform / dashboard">منصة / لوحة تحكم</button>
+              <button type="button" class="svc-chip" aria-pressed="false" data-ar="إعادة تصميم" data-en="Redesign">إعادة تصميم</button>
+              <button type="button" class="svc-chip" aria-pressed="false" data-ar="شيء آخر" data-en="Something else">شيء آخر</button>
+            </div>
+          </div>
+          <button type="submit" class="wa-send">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            <span data-ar="إرسال عبر واتساب" data-en="Send on WhatsApp">إرسال عبر واتساب</span>
+          </button>
+          <p class="form-hint" id="formHint" role="alert"></p>
+        </form>
+        <div class="contact-side">
+          <div class="row"><span class="k" data-ar="مقيم في" data-en="Based in">مقيم في</span><span data-ar="مصر" data-en="Egypt">مصر</span></div>
+          <div class="row"><span class="k" data-ar="أعمل مع" data-en="Working with">أعمل مع</span><span data-ar="علامات في السعودية ومصر" data-en="Brands in Saudi Arabia &amp; Egypt">علامات في السعودية ومصر</span></div>
+          <div class="row"><span class="k">TikTok</span><a href="https://www.tiktok.com/@fareselkersh" target="_blank" rel="noopener" dir="ltr">@fareselkersh</a></div>
+          <div class="row"><span class="k">WhatsApp</span><a href="https://wa.me/201212275273" target="_blank" rel="noopener" dir="ltr">+20 121 227 5273</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-name"><span data-ar="فارس" data-en="FARES">فارس</span> <span class="ast">✳</span></div>
+    <div class="footer-row">
+      <span>© <span id="year">2026</span> <span data-ar="فارس" data-en="Fares">فارس</span></span>
+      <span data-ar="متاجر إلكترونية • منصات ويب • منتجات رقمية" data-en="E-commerce stores • Web platforms • Digital products">متاجر إلكترونية • منصات ويب • منتجات رقمية</span>
+      <span data-ar="مقيم في مصر" data-en="Based in Egypt">مقيم في مصر</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float-btns">
+  <button class="float-btn" id="toTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <a class="float-btn wa" href="https://wa.me/201212275273" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+  </a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "201212275273";
+  var lang = "ar";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* marquee content */
+  var mq = document.getElementById("mqTrack");
+  var chunk = "";
+  for (var i = 0; i < 4; i++) chunk += '<span>SELECTED WORK <span class="ast">✳</span> أعمال مختارة <span class="ast">✳</span></span>';
+  mq.innerHTML = chunk + chunk;
+
+  /* language toggle */
+  var toggle = document.getElementById("langToggle");
+  function setLang(next){
+    lang = next;
+    var html = document.documentElement;
+    html.lang = next;
+    html.dir = next === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-ar]").forEach(function(el){ el.textContent = el.dataset[next]; });
+    document.querySelectorAll("[data-ar-html]").forEach(function(el){ el.innerHTML = el.dataset[next + "Html"]; });
+    document.querySelectorAll("[data-ar-ph]").forEach(function(el){ el.placeholder = el.dataset[next + "Ph"]; });
+    document.querySelectorAll("[data-ar-alt]").forEach(function(el){ el.alt = el.dataset[next + "Alt"]; });
+    toggle.textContent = next === "ar" ? "EN" : "عربي";
+    document.title = next === "ar"
+      ? "فارس — متاجر إلكترونية ومنصات ويب | Fares Portfolio"
+      : "Fares — E-commerce Stores & Web Platforms | فارس";
+    try { localStorage.setItem("fares-lang", next); } catch(e){}
+  }
+  toggle.addEventListener("click", function(){ setLang(lang === "ar" ? "en" : "ar"); });
+  try { var saved = localStorage.getItem("fares-lang"); if (saved === "en") setLang("en"); } catch(e){}
+
+  /* header + toTop visibility, scrollspy */
+  var header = document.getElementById("siteHeader");
+  var toTop = document.getElementById("toTop");
+  var hero = document.getElementById("hero");
+  function onScroll(){
+    var y = window.scrollY;
+    header.classList.toggle("show", y > hero.offsetHeight * 0.72);
+    toTop.classList.toggle("show", y > window.innerHeight * 1.2);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); });
+
+  var navLinks = {};
+  document.querySelectorAll("nav a").forEach(function(a){ navLinks[a.getAttribute("href").slice(1)] = a; });
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        Object.values(navLinks).forEach(function(a){ a.classList.remove("active"); });
+        if (navLinks[e.target.id]) navLinks[e.target.id].classList.add("active");
+      }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  ["about","work","experience","services","contact"].forEach(function(id){
+    var el = document.getElementById(id); if (el) spy.observe(el);
+  });
+
+  /* fan open + reveals */
+  var fan = document.getElementById("fan");
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        if (e.target === fan) fan.classList.add("open");
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.25 });
+  io.observe(fan);
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  if (reduced) fan.classList.add("open");
+
+  /* work item activation at viewport centre */
+  var workIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ e.target.classList.toggle("active", e.isIntersecting); });
+  }, { rootMargin: "-42% 0px -42% 0px" });
+  document.querySelectorAll(".work-item").forEach(function(el){ workIO.observe(el); });
+
+  /* service chips (single-select) */
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".svc-chip"));
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var was = chip.getAttribute("aria-pressed") === "true";
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+      chip.setAttribute("aria-pressed", was ? "false" : "true");
+    });
+  });
+
+  /* WhatsApp form */
+  function buildWaUrl(){
+    var name = document.getElementById("fName").value.trim();
+    var desc = document.getElementById("fDesc").value.trim();
+    var sel = chips.filter(function(c){ return c.getAttribute("aria-pressed") === "true"; })[0];
+    var svc = sel ? sel.dataset[lang] : "";
+    var lines = lang === "ar"
+      ? ["السلام عليكم فارس، أنا " + name + ".", svc ? "أحتاج: " + svc : "", desc]
+      : ["Hello Fares, I'm " + name + ".", svc ? "I need: " + svc : "", desc];
+    var msg = lines.filter(Boolean).join("\n");
+    return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+  }
+  window.__buildWaUrl = buildWaUrl; /* for verification only */
+  document.getElementById("waForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var desc = document.getElementById("fDesc").value.trim();
+    var hint = document.getElementById("formHint");
+    if (!name || !desc) {
+      hint.textContent = lang === "ar"
+        ? "اكتب اسمك ووصفًا مختصرًا لما تحتاجه، ثم أرسل."
+        : "Please add your name and a short description, then send.";
+      return;
+    }
+    hint.textContent = "";
+    window.open(buildWaUrl(), "_blank", "noopener");
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
