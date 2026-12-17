@@ -48,7 +48,7 @@ section{scroll-margin-top:92px}
 
 /* ---------- header ---------- */
 header{position:fixed;inset-inline:0;top:0;z-index:60;transform:translateY(-110%);transition:transform .45s cubic-bezier(.22,1,.36,1);
-  background:rgba(10,10,9,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  background:rgba(10,10,9,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header.show{transform:none}
 .header-in{display:flex;align-items:center;gap:18px;min-height:64px}
 .logo{font-family:var(--kufi);font-weight:700;font-size:1.25rem;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:var(--white)}
@@ -343,6 +343,29 @@ nav a:hover,nav a.active{text-shadow:0 0 18px rgba(227,188,94,.55)}
   .beam-flow{opacity:.35}
   .meteors{display:none}
   .work-preview,.work-preview img{transition:none}
+}
+
+/* ---------- iOS/touch motion: visible without hover ---------- */
+header{ -webkit-backdrop-filter:blur(14px); }
+@media (hover:none){
+  .hero::before{opacity:.78;animation-duration:12s}
+  .hero::after{animation-duration:6s}
+  header::before{opacity:.55;animation:ios-spot-drift 7s ease-in-out infinite alternate}
+  .bento-card::before{opacity:.5;animation:ios-bento-drift 8s ease-in-out infinite alternate}
+  .beam-flow{stroke-width:2.2;animation-duration:5.5s}
+  .beam-flow.b2{animation-duration:7s}.beam-flow.b3{animation-duration:6.2s}.beam-flow.b4{animation-duration:8s}
+  .meteors span{animation-duration:5s}
+  .lamp-cone{animation:ios-lamp-breathe 4.5s ease-in-out infinite alternate}
+  .work-preview::after{opacity:.55;animation:ios-bento-drift 9s ease-in-out infinite alternate}
+  .work-preview img{animation:ios-work-float 7s ease-in-out infinite alternate}
+  .marquee-track{animation-duration:16s}
+}
+@keyframes ios-spot-drift{from{transform:translateX(-16%)}to{transform:translateX(16%)}}
+@keyframes ios-bento-drift{from{transform:translate3d(-4%,-2%,0)}to{transform:translate3d(4%,3%,0)}}
+@keyframes ios-lamp-breathe{from{opacity:.7;transform:translateX(-50%) scaleX(.94)}to{opacity:1;transform:translateX(-50%) scaleX(1.05)}}
+@keyframes ios-work-float{from{transform:scale(1.01)}to{transform:scale(1.06) translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){
+  header::before,.bento-card::before,.work-preview::after,.work-preview img{animation:none!important}
 }
 </style>
 </head>
@@ -697,8 +720,20 @@ nav a:hover,nav a.active{text-shadow:0 0 18px rgba(227,188,94,.55)}
     entries.forEach(function(e){
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     });
-  }, { threshold: 0.25 });
+  }, { threshold: 0.05, rootMargin: "0px 0px -4% 0px" });
   document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  /* safety: never leave content hidden if IO does not fire (older WebKit) */
+  function revealCheck(){
+    document.querySelectorAll(".reveal:not(.in)").forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.96 && r.bottom > 0) el.classList.add("in");
+    });
+  }
+  window.addEventListener("scroll", revealCheck, { passive: true });
+  window.addEventListener("resize", revealCheck);
+  revealCheck();
+  setTimeout(revealCheck, 600);
+  setTimeout(revealCheck, 2500);
 
   /* salam scroll story: greeting rises/scales in, cards rise, then fan opens */
   var salam = document.getElementById("salam");
