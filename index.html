@@ -262,12 +262,67 @@ nav a:hover,nav a.active{text-shadow:0 0 18px rgba(227,188,94,.55)}
 @media(max-width:980px){.bento-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.bento-grid{grid-template-columns:1fr}.bento-card.expanded{grid-column:span 1}}
 
+
+/* ---------- Aceternity-style: background beams (hero) ---------- */
+.hero-beams{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.8}
+.hero-beams svg{width:100%;height:100%;display:block}
+.beam-base{fill:none;stroke:rgba(201,162,75,.10);stroke-width:1}
+.beam-flow{fill:none;stroke:url(#beamGrad);stroke-width:1.6;stroke-linecap:round;
+  stroke-dasharray:130 980;animation:beam-travel 9s linear infinite}
+.beam-flow.b2{animation-duration:12s;animation-delay:-4s}
+.beam-flow.b3{animation-duration:10.5s;animation-delay:-7s}
+.beam-flow.b4{animation-duration:14s;animation-delay:-2s}
+@keyframes beam-travel{from{stroke-dashoffset:1110}to{stroke-dashoffset:0}}
+
+/* ---------- Aceternity-style: 3D card tilt (work previews) ---------- */
+.work-body{perspective:1100px}
+.work-preview{position:relative;transform-style:preserve-3d;will-change:transform}
+.work-preview::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(245,217,138,.20),transparent 62%)}
+.work-preview.tilting{opacity:1;transition:transform .14s ease-out,opacity .5s}
+.work-preview.tilting::after{opacity:1}
+.work-preview img{transition:transform .35s ease-out}
+.work-preview.tilting img{transform:scale(1.045) translate3d(var(--px,0px),var(--py,0px),0)}
+
+/* ---------- Aceternity-style: lamp + meteors (contact) ---------- */
+.contact{position:relative;overflow:hidden}
+.contact .wrap{position:relative;z-index:1}
+.meteors{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.meteors span{position:absolute;top:-6%;left:var(--x);width:110px;height:2px;border-radius:999px;opacity:0;
+  background:linear-gradient(90deg,#fff7e0,rgba(227,188,94,.85) 22%,transparent);
+  filter:drop-shadow(0 0 6px rgba(227,188,94,.65));
+  animation:meteor-fall var(--dur,9s) linear infinite;animation-delay:var(--d,0s)}
+@keyframes meteor-fall{
+  0%{transform:translate3d(90px,-50px,0) rotate(-38deg);opacity:0}
+  10%{opacity:.75}
+  55%{opacity:.5}
+  100%{transform:translate3d(-280px,340px,0) rotate(-38deg);opacity:0}}
+.lamp-head{display:inline-block;position:relative;max-width:100%}
+.lamp{position:relative;height:104px;margin-bottom:-26px;pointer-events:none}
+.lamp-cone{position:absolute;left:50%;top:26px;width:min(460px,96%);height:92px;transform:translateX(-50%);
+  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);
+  background:linear-gradient(to bottom,rgba(227,188,94,.34),rgba(201,162,75,.10) 55%,transparent);
+  -webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 96%);
+          mask-image:linear-gradient(to bottom,#000 30%,transparent 96%);
+  animation:lamp-breathe 6s ease-in-out infinite alternate}
+.lamp-line{position:absolute;left:50%;top:24px;width:min(300px,72%);height:2px;transform:translateX(-50%);border-radius:999px;
+  background:linear-gradient(90deg,transparent,#f5d98a 28%,#fff3cf 50%,#f5d98a 72%,transparent);
+  box-shadow:0 0 18px 3px rgba(227,188,94,.55),0 10px 34px 8px rgba(201,162,75,.28)}
+.lamp-glow{position:absolute;left:50%;top:2px;width:150px;height:52px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(245,217,138,.5),transparent 68%)}
+@keyframes lamp-breathe{from{opacity:.75}to{opacity:1}}
+@media(max-width:640px){.lamp{height:84px}.lamp-cone{height:74px}.meteors span{width:76px}}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   .marquee-track{animation:none}
   .reveal{opacity:1;transform:none}
   .hero::before,.hero::after{animation:none}
+  .beam-flow,.lamp-cone{animation:none}
+  .beam-flow{opacity:.35}
+  .meteors{display:none}
+  .work-preview,.work-preview img{transition:none}
 }
 </style>
 </head>
@@ -290,6 +345,25 @@ nav a:hover,nav a.active{text-shadow:0 0 18px rgba(227,188,94,.55)}
 <main id="top">
   <!-- HERO -->
   <section class="hero" id="hero">
+    <div class="hero-beams" aria-hidden="true">
+      <svg viewBox="0 0 1200 720" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#c9a24b" stop-opacity="0"/>
+            <stop offset=".55" stop-color="#e3bc5e" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#fff3cf"/>
+          </linearGradient>
+        </defs>
+        <path class="beam-base" d="M-40 120 C 300 60, 620 210, 1240 90"/>
+        <path class="beam-base" d="M-40 300 C 340 220, 700 380, 1240 250"/>
+        <path class="beam-base" d="M-40 520 C 380 430, 760 590, 1240 460"/>
+        <path class="beam-base" d="M180 -40 C 420 220, 760 330, 1080 760"/>
+        <path class="beam-flow" d="M-40 120 C 300 60, 620 210, 1240 90"/>
+        <path class="beam-flow b2" d="M-40 300 C 340 220, 700 380, 1240 250"/>
+        <path class="beam-flow b3" d="M-40 520 C 380 430, 760 590, 1240 460"/>
+        <path class="beam-flow b4" d="M180 -40 C 420 220, 760 330, 1080 760"/>
+      </svg>
+    </div>
     <div class="wrap">
       <div class="hero-top">
         <span>© <span data-ar="فارس" data-en="FARES">فارس</span></span>
@@ -453,8 +527,19 @@ nav a:hover,nav a.active{text-shadow:0 0 18px rgba(227,188,94,.55)}
 
   <!-- CONTACT -->
   <section class="contact" id="contact">
+    <div class="meteors" aria-hidden="true">
+      <span style="--x:88%;--d:0s;--dur:8.5s"></span>
+      <span style="--x:72%;--d:2.6s;--dur:10s"></span>
+      <span style="--x:56%;--d:5.1s;--dur:9s"></span>
+      <span style="--x:96%;--d:4s;--dur:11s"></span>
+      <span style="--x:40%;--d:7.2s;--dur:10.5s"></span>
+      <span style="--x:80%;--d:8.4s;--dur:9.5s"></span>
+    </div>
     <div class="wrap">
-      <h2 class="reveal"><span data-ar="لنتحدث" data-en="Let's talk">لنتحدث</span><span class="gold">.</span></h2>
+      <div class="lamp-head reveal">
+        <div class="lamp" aria-hidden="true"><span class="lamp-glow"></span><span class="lamp-cone"></span><span class="lamp-line"></span></div>
+        <h2><span data-ar="لنتحدث" data-en="Let's talk">لنتحدث</span><span class="gold">.</span></h2>
+      </div>
       <div class="contact-grid">
         <form id="waForm" novalidate>
           <div class="field">
@@ -714,6 +799,48 @@ nav a:hover,nav a.active{text-shadow:0 0 18px rgba(227,188,94,.55)}
     window.__bentoState = function(){
       return cards.map(function(c){ return c.classList.contains("expanded"); });
     };
+  })();
+
+
+  /* ---------- Aceternity-style: 3D card tilt (work previews) ---------- */
+  (function(){
+    if (reduced) return;
+    document.querySelectorAll(".work-preview").forEach(function(card){
+      var raf = null, lastEvent = null;
+      function apply(){
+        raf = null;
+        if (!lastEvent) return;
+        var r = card.getBoundingClientRect();
+        var px = (lastEvent.clientX - r.left) / r.width;
+        var py = (lastEvent.clientY - r.top) / r.height;
+        px = Math.max(0, Math.min(1, px));
+        py = Math.max(0, Math.min(1, py));
+        var max = lastEvent.pointerType === "touch" ? 5 : 8;
+        var ry = (px - .5) * max * 2;
+        var rx = (.5 - py) * max * 2;
+        card.style.transform = "perspective(1100px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) scale(1.012)";
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+        card.style.setProperty("--px", ((px - .5) * -10).toFixed(1) + "px");
+        card.style.setProperty("--py", ((py - .5) * -8).toFixed(1) + "px");
+      }
+      function move(e){
+        lastEvent = e;
+        card.classList.add("tilting");
+        if (!raf) raf = requestAnimationFrame(apply);
+      }
+      function reset(){
+        lastEvent = null;
+        card.classList.remove("tilting");
+        card.style.transform = "";
+      }
+      card.addEventListener("pointermove", move, { passive: true });
+      card.addEventListener("pointerdown", move, { passive: true });
+      card.addEventListener("pointerleave", reset);
+      card.addEventListener("pointerup", function(e){ if (e.pointerType === "touch") reset(); });
+      card.addEventListener("pointercancel", reset);
+    });
+    window.__tiltReady = true;
   })();
 
   document.getElementById("year").textContent = new Date().getFullYear();
