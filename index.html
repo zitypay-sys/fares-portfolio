@@ -201,11 +201,73 @@ html[lang="en"] .footer-name{font-family:var(--serif);font-size:clamp(3.5rem,14v
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
 
+
+/* ---------- مكونات 3D: aurora hero ---------- */
+@property --spot-x{syntax:"<length>";inherits:false;initial-value:0px}
+@property --amb-x{syntax:"<length>";inherits:false;initial-value:0px}
+.hero::before{content:"";position:absolute;inset:-25% -30%;z-index:0;pointer-events:none;opacity:.62;
+  background:
+    repeating-linear-gradient(100deg,rgba(10,10,9,.92) 0 7%,transparent 10% 12%,rgba(10,10,9,.92) 16% 23%),
+    repeating-linear-gradient(100deg,#8a6414 0%,#d4af37 9%,#f5d98a 15%,#c9a24b 21%,#7a5510 27%,#d4af37 34%,#8a6414 42%);
+  background-size:100% 100%,220% 100%;
+  -webkit-mask-image:radial-gradient(ellipse 75% 62% at 82% 6%,#000 26%,transparent 72%);
+          mask-image:radial-gradient(ellipse 75% 62% at 82% 6%,#000 26%,transparent 72%);
+  animation:aurora-drift 26s ease-in-out infinite alternate;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(55% 42% at 80% 4%,rgba(227,188,94,.34),transparent 66%),
+    radial-gradient(42% 34% at 6% 96%,rgba(184,110,32,.20),transparent 62%),
+    linear-gradient(to bottom,transparent 62%,rgba(10,10,9,.88) 100%);
+  animation:aurora-glow 11s ease-in-out infinite alternate}
+.hero .wrap{z-index:1}
+@keyframes aurora-drift{from{transform:translate3d(-3.5%,-1.5%,0) rotate(-1.2deg)}to{transform:translate3d(3.5%,2%,0) rotate(1.2deg)}}
+@keyframes aurora-glow{from{opacity:.72}to{opacity:1}}
+
+/* ---------- مكونات 3D: spotlight navbar ---------- */
+header{--spot-x:50%;--amb-x:50%;overflow:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),--spot-x .22s ease-out,--amb-x .55s cubic-bezier(.22,1,.36,1)}
+header::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(190px circle at var(--spot-x) 118%,rgba(227,188,94,.34),rgba(201,162,75,.12) 46%,transparent 72%)}
+header.spot-on::before{opacity:1}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;z-index:0;pointer-events:none;
+  background:radial-gradient(90px circle at var(--amb-x) 50%,rgba(227,188,94,.95),transparent 72%)}
+.header-in{position:relative;z-index:1}
+nav a{transition:color .25s,text-shadow .25s}
+nav a:hover,nav a.active{text-shadow:0 0 18px rgba(227,188,94,.55)}
+
+/* ---------- مكونات 3D: expandable bento services ---------- */
+.bento-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:5vh;align-items:start}
+.bento-card{border:1px solid var(--line);border-radius:22px;padding:8px 24px 14px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(247,244,238,.045),rgba(247,244,238,.012) 55%,transparent);
+  transition:border-color .45s,background .45s,box-shadow .45s,opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.bento-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:radial-gradient(420px circle at 88% -10%,rgba(227,188,94,.22),transparent 62%)}
+.bento-card.expanded{grid-column:span 2;border-color:rgba(201,162,75,.65);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.bento-card.expanded::before{opacity:1}
+.bento-head{width:100%;display:flex;align-items:center;gap:14px;min-height:64px;padding:14px 0;background:none;border:none;
+  color:inherit;font-family:inherit;text-align:start;cursor:pointer;position:relative;z-index:1}
+.bento-head .ast{color:var(--gold);font-size:1.35rem;flex:none}
+.bento-head .svc-name{font-size:clamp(1.25rem,2.6vw,1.8rem);line-height:1.45}
+.bento-plus{margin-inline-start:auto;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(201,162,75,.55);
+  display:grid;place-items:center;color:var(--gold-bright);font-size:1.3rem;line-height:1;transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s,color .3s}
+.bento-card.expanded .bento-plus{transform:rotate(45deg);background:var(--gold);color:#141005}
+.bento-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1);position:relative;z-index:1}
+.bento-card.expanded .bento-body{grid-template-rows:1fr}
+.bento-body-in{overflow:hidden;min-height:0;opacity:0;transition:opacity .45s ease .08s}
+.bento-card.expanded .bento-body-in{opacity:1}
+.bento-card .svc-desc{margin:2px 0 0;max-width:52ch;color:#d8d3c8;font-size:1.04rem}
+.bento-more{margin-top:10px;color:var(--gray);max-width:56ch}
+.bento-cta{display:inline-flex;align-items:center;gap:8px;margin:18px 0 12px;min-height:48px;padding:11px 26px;border-radius:999px;
+  border:none;background:var(--gold);color:#141005;font-family:var(--sans);font-weight:700;font-size:1rem;cursor:pointer;transition:filter .25s,transform .25s}
+.bento-cta:hover{filter:brightness(1.1);transform:translateY(-1px)}
+@media(max-width:980px){.bento-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.bento-grid{grid-template-columns:1fr}.bento-card.expanded{grid-column:span 1}}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   .marquee-track{animation:none}
   .reveal{opacity:1;transform:none}
+  .hero::before,.hero::after{animation:none}
 }
 </style>
 </head>
@@ -378,13 +440,13 @@ html[lang="en"] .footer-name{font-family:var(--serif);font-size:clamp(3.5rem,14v
   <section class="services" id="services">
     <div class="wrap">
       <h2 class="reveal" data-ar="ماذا أقدّم" data-en="What I do">ماذا أقدّم</h2>
-      <div style="margin-top:5vh">
-        <div class="svc-row reveal"><span class="ast">✳</span><span class="svc-name" data-ar="متجر إلكتروني كامل" data-en="Complete e-commerce store">متجر إلكتروني كامل</span><p class="svc-desc" data-ar="منتجاتك وأسعارك الحقيقية، سلة وطلب ودفع — جاهز للبيع." data-en="Your real products and prices, cart, ordering and payment — ready to sell.">منتجاتك وأسعارك الحقيقية، سلة وطلب ودفع — جاهز للبيع.</p></div>
-        <div class="svc-row reveal"><span class="ast">✳</span><span class="svc-name" data-ar="موقع تعريفي" data-en="Business website">موقع تعريفي</span><p class="svc-desc" data-ar="حضور يليق بعلامتك ويحوّل الزائر إلى عميل يتواصل معك." data-en="A presence worthy of your brand that turns visitors into enquiries.">حضور يليق بعلامتك ويحوّل الزائر إلى عميل يتواصل معك.</p></div>
-        <div class="svc-row reveal"><span class="ast">✳</span><span class="svc-name" data-ar="منصة / لوحة تحكم" data-en="Platform / dashboard">منصة / لوحة تحكم</span><p class="svc-desc" data-ar="تدير منتجاتك وطلباتك ومحتواك بنفسك، بلا اعتماد على أحد." data-en="Manage your products, orders and content yourself — no dependency.">تدير منتجاتك وطلباتك ومحتواك بنفسك، بلا اعتماد على أحد.</p></div>
-        <div class="svc-row reveal"><span class="ast">✳</span><span class="svc-name" data-ar="ربط دفع إلكتروني" data-en="Payment integration">ربط دفع إلكتروني</span><p class="svc-desc" data-ar="مدى وApple Pay وتمارا وتابي لعملائك في السعودية." data-en="Mada, Apple Pay, Tamara and Tabby for your Saudi customers.">مدى وApple Pay وتمارا وتابي لعملائك في السعودية.</p></div>
-        <div class="svc-row reveal"><span class="ast">✳</span><span class="svc-name" data-ar="طلب عبر واتساب" data-en="WhatsApp ordering">طلب عبر واتساب</span><p class="svc-desc" data-ar="طلب العميل يصلك رسالة جاهزة بتفاصيله، بلا تعقيد." data-en="The customer's order reaches you as a ready message, no friction.">طلب العميل يصلك رسالة جاهزة بتفاصيله، بلا تعقيد.</p></div>
-        <div class="svc-row reveal"><span class="ast">✳</span><span class="svc-name" data-ar="إعادة تصميم متجر" data-en="Store redesign">إعادة تصميم متجر</span><p class="svc-desc" data-ar="متجرك الحالي بشكل فاخر سريع يفتح بثقة على الهاتف." data-en="Your current store, rebuilt luxurious and fast on mobile.">متجرك الحالي بشكل فاخر سريع يفتح بثقة على الهاتف.</p></div>
+      <div class="bento-grid">
+        <article class="bento-card reveal"><button type="button" class="bento-head" aria-expanded="false"><span class="ast" aria-hidden="true">✳</span><span class="svc-name" data-ar="متجر إلكتروني كامل" data-en="Complete e-commerce store">متجر إلكتروني كامل</span><span class="bento-plus" aria-hidden="true">+</span></button><div class="bento-body"><div class="bento-body-in"><p class="svc-desc" data-ar="منتجاتك وأسعارك الحقيقية، سلة وطلب ودفع — جاهز للبيع." data-en="Your real products and prices, cart, ordering and payment — ready to sell.">منتجاتك وأسعارك الحقيقية، سلة وطلب ودفع — جاهز للبيع.</p><p class="bento-more" data-ar="تصنيفات ومنتجات بأسعارها وخياراتها، سلة شراء، ولوحة تحكم تدير منها متجرك بنفسك." data-en="Categories and products with their prices and options, a cart, and an admin panel you run yourself.">تصنيفات ومنتجات بأسعارها وخياراتها، سلة شراء، ولوحة تحكم تدير منها متجرك بنفسك.</p><button type="button" class="bento-cta" data-chip-ar="متجر إلكتروني" data-ar="اطلب الخدمة" data-en="Order this service">اطلب الخدمة</button></div></div></article>
+        <article class="bento-card reveal"><button type="button" class="bento-head" aria-expanded="false"><span class="ast" aria-hidden="true">✳</span><span class="svc-name" data-ar="موقع تعريفي" data-en="Business website">موقع تعريفي</span><span class="bento-plus" aria-hidden="true">+</span></button><div class="bento-body"><div class="bento-body-in"><p class="svc-desc" data-ar="حضور يليق بعلامتك ويحوّل الزائر إلى عميل يتواصل معك." data-en="A presence worthy of your brand that turns visitors into enquiries.">حضور يليق بعلامتك ويحوّل الزائر إلى عميل يتواصل معك.</p><p class="bento-more" data-ar="صفحات تعرّف بخدماتك وأعمالك، وزر تواصل واضح، وفتح سريع على الهاتف." data-en="Pages that present your services and work, a clear contact path, and fast loading on mobile.">صفحات تعرّف بخدماتك وأعمالك، وزر تواصل واضح، وفتح سريع على الهاتف.</p><button type="button" class="bento-cta" data-chip-ar="موقع تعريفي" data-ar="اطلب الخدمة" data-en="Order this service">اطلب الخدمة</button></div></div></article>
+        <article class="bento-card reveal"><button type="button" class="bento-head" aria-expanded="false"><span class="ast" aria-hidden="true">✳</span><span class="svc-name" data-ar="منصة / لوحة تحكم" data-en="Platform / dashboard">منصة / لوحة تحكم</span><span class="bento-plus" aria-hidden="true">+</span></button><div class="bento-body"><div class="bento-body-in"><p class="svc-desc" data-ar="تدير منتجاتك وطلباتك ومحتواك بنفسك، بلا اعتماد على أحد." data-en="Manage your products, orders and content yourself — no dependency.">تدير منتجاتك وطلباتك ومحتواك بنفسك، بلا اعتماد على أحد.</p><p class="bento-more" data-ar="صلاحيات وأدوار، إدارة محتوى وطلبات، ومتابعة لشغلك من مكان واحد." data-en="Roles and permissions, content and order management, and your whole operation in one place.">صلاحيات وأدوار، إدارة محتوى وطلبات، ومتابعة لشغلك من مكان واحد.</p><button type="button" class="bento-cta" data-chip-ar="منصة / لوحة تحكم" data-ar="اطلب الخدمة" data-en="Order this service">اطلب الخدمة</button></div></div></article>
+        <article class="bento-card reveal"><button type="button" class="bento-head" aria-expanded="false"><span class="ast" aria-hidden="true">✳</span><span class="svc-name" data-ar="ربط دفع إلكتروني" data-en="Payment integration">ربط دفع إلكتروني</span><span class="bento-plus" aria-hidden="true">+</span></button><div class="bento-body"><div class="bento-body-in"><p class="svc-desc" data-ar="مدى وApple Pay وتمارا وتابي لعملائك في السعودية." data-en="Mada, Apple Pay, Tamara and Tabby for your Saudi customers.">مدى وApple Pay وتمارا وتابي لعملائك في السعودية.</p><p class="bento-more" data-ar="ربط بوابات الدفع السعودية واختبار عملية شراء كاملة قبل الإطلاق." data-en="Connecting Saudi payment gateways and testing a complete purchase before launch.">ربط بوابات الدفع السعودية واختبار عملية شراء كاملة قبل الإطلاق.</p><button type="button" class="bento-cta" data-chip-ar="ربط دفع إلكتروني" data-ar="اطلب الخدمة" data-en="Order this service">اطلب الخدمة</button></div></div></article>
+        <article class="bento-card reveal"><button type="button" class="bento-head" aria-expanded="false"><span class="ast" aria-hidden="true">✳</span><span class="svc-name" data-ar="طلب عبر واتساب" data-en="WhatsApp ordering">طلب عبر واتساب</span><span class="bento-plus" aria-hidden="true">+</span></button><div class="bento-body"><div class="bento-body-in"><p class="svc-desc" data-ar="طلب العميل يصلك رسالة جاهزة بتفاصيله، بلا تعقيد." data-en="The customer's order reaches you as a ready message, no friction.">طلب العميل يصلك رسالة جاهزة بتفاصيله، بلا تعقيد.</p><p class="bento-more" data-ar="رسالة طلب مرتبة فيها المنتجات والكميات والعنوان، تصلك على رقمك مباشرة." data-en="A tidy order message with products, quantities and address, delivered straight to your number.">رسالة طلب مرتبة فيها المنتجات والكميات والعنوان، تصلك على رقمك مباشرة.</p><button type="button" class="bento-cta" data-chip-ar="طلب عبر واتساب" data-ar="اطلب الخدمة" data-en="Order this service">اطلب الخدمة</button></div></div></article>
+        <article class="bento-card reveal"><button type="button" class="bento-head" aria-expanded="false"><span class="ast" aria-hidden="true">✳</span><span class="svc-name" data-ar="إعادة تصميم متجر" data-en="Store redesign">إعادة تصميم متجر</span><span class="bento-plus" aria-hidden="true">+</span></button><div class="bento-body"><div class="bento-body-in"><p class="svc-desc" data-ar="متجرك الحالي بشكل فاخر سريع يفتح بثقة على الهاتف." data-en="Your current store, rebuilt luxurious and fast on mobile.">متجرك الحالي بشكل فاخر سريع يفتح بثقة على الهاتف.</p><p class="bento-more" data-ar="نقل منتجاتك وهويتك كما هي إلى تصميم أسرع وأفخم يليق بعلامتك." data-en="Your products and identity carried over as they are, into a faster, more luxurious design.">نقل منتجاتك وهويتك كما هي إلى تصميم أسرع وأفخم يليق بعلامتك.</p><button type="button" class="bento-cta" data-chip-ar="إعادة تصميم" data-ar="اطلب الخدمة" data-en="Order this service">اطلب الخدمة</button></div></div></article>
       </div>
     </div>
   </section>
@@ -410,6 +472,8 @@ html[lang="en"] .footer-name{font-family:var(--serif);font-size:clamp(3.5rem,14v
               <button type="button" class="svc-chip" aria-pressed="false" data-ar="موقع تعريفي" data-en="Business website">موقع تعريفي</button>
               <button type="button" class="svc-chip" aria-pressed="false" data-ar="منصة / لوحة تحكم" data-en="Platform / dashboard">منصة / لوحة تحكم</button>
               <button type="button" class="svc-chip" aria-pressed="false" data-ar="إعادة تصميم" data-en="Redesign">إعادة تصميم</button>
+              <button type="button" class="svc-chip" aria-pressed="false" data-ar="ربط دفع إلكتروني" data-en="Payment integration">ربط دفع إلكتروني</button>
+              <button type="button" class="svc-chip" aria-pressed="false" data-ar="طلب عبر واتساب" data-en="WhatsApp ordering">طلب عبر واتساب</button>
               <button type="button" class="svc-chip" aria-pressed="false" data-ar="شيء آخر" data-en="Something else">شيء آخر</button>
             </div>
           </div>
@@ -568,6 +632,89 @@ html[lang="en"] .footer-name{font-family:var(--serif);font-size:clamp(3.5rem,14v
     hint.textContent = "";
     window.open(buildWaUrl(), "_blank", "noopener");
   });
+
+
+  /* ---------- مكونات 3D: spotlight navbar ---------- */
+  (function(){
+    var spotRaf = null, lastAmb = null;
+    function ambience(){
+      var a = header.querySelector("nav a.active") || header.querySelector("nav a");
+      if (!a) return;
+      var hr = header.getBoundingClientRect(), ar = a.getBoundingClientRect();
+      var x = Math.round(ar.left - hr.left + ar.width / 2);
+      if (x !== lastAmb) { lastAmb = x; header.style.setProperty("--amb-x", x + "px"); }
+    }
+    header.addEventListener("pointermove", function(e){
+      if (spotRaf) return;
+      spotRaf = requestAnimationFrame(function(){
+        spotRaf = null;
+        var r = header.getBoundingClientRect();
+        header.style.setProperty("--spot-x", Math.round(e.clientX - r.left) + "px");
+        header.classList.add("spot-on");
+      });
+    }, { passive: true });
+    header.addEventListener("pointerleave", function(){
+      header.classList.remove("spot-on");
+      var a = header.querySelector("nav a.active");
+      if (a) {
+        var hr = header.getBoundingClientRect(), ar = a.getBoundingClientRect();
+        header.style.setProperty("--spot-x", Math.round(ar.left - hr.left + ar.width / 2) + "px");
+      }
+    });
+    window.addEventListener("scroll", ambience, { passive: true });
+    new MutationObserver(ambience).observe(header.querySelector("nav"), { attributes: true, subtree: true, attributeFilter: ["class"] });
+    window.addEventListener("resize", function(){ lastAmb = null; ambience(); });
+    toggle.addEventListener("click", function(){ setTimeout(function(){ lastAmb = null; ambience(); }, 60); });
+    ambience();
+  })();
+
+  /* ---------- مكونات 3D: expandable bento services ---------- */
+  (function(){
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".bento-card"));
+    var fineHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var pinned = null;
+    function expand(card){
+      cards.forEach(function(c){
+        var on = c === card;
+        c.classList.toggle("expanded", on);
+        c.querySelector(".bento-head").setAttribute("aria-expanded", on ? "true" : "false");
+      });
+    }
+    function collapseAll(){
+      cards.forEach(function(c){
+        c.classList.remove("expanded");
+        c.querySelector(".bento-head").setAttribute("aria-expanded", "false");
+      });
+    }
+    cards.forEach(function(card){
+      var head = card.querySelector(".bento-head");
+      head.addEventListener("click", function(){
+        if (card.classList.contains("expanded") && pinned === card) { pinned = null; collapseAll(); }
+        else { pinned = card; expand(card); }
+      });
+      if (fineHover) {
+        card.addEventListener("mouseenter", function(){ expand(card); });
+        card.addEventListener("mouseleave", function(){
+          if (pinned && pinned !== card) expand(pinned);
+          else if (!pinned) collapseAll();
+        });
+      }
+      var cta = card.querySelector(".bento-cta");
+      cta.addEventListener("click", function(){
+        var target = chips.filter(function(c){ return c.dataset.ar === cta.dataset.chipAr; })[0];
+        if (target) {
+          chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+          target.setAttribute("aria-pressed", "true");
+        }
+        document.getElementById("contact").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+        setTimeout(function(){ document.getElementById("fName").focus({ preventScroll: true }); }, reduced ? 60 : 750);
+      });
+    });
+    if (cards.length) { pinned = cards[0]; expand(cards[0]); }
+    window.__bentoState = function(){
+      return cards.map(function(c){ return c.classList.contains("expanded"); });
+    };
+  })();
 
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
