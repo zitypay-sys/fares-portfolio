@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" style="background:#0a0a09">
+<html lang="ar" dir="rtl" style="background:#0b0a08">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a09">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a08">
+<meta name="color-scheme" content="dark light">
 <title>فارس — متاجر إلكترونية ومنصات ويب | Fares — E-commerce Stores &amp; Web Platforms</title>
-<meta name="description" content="فارس يبني متاجر إلكترونية ومنصات ويب ومنتجات رقمية للعلامات في السعودية ومصر. Fares builds e-commerce stores, web platforms and digital products.">
+<meta name="description" content="أنا فارس. أحوّل المشاريع المنزلية والعلامات الصغيرة إلى متاجر ومنصات رقمية بهوية حقيقية ومنتجات حقيقية وطلب يصل صاحب المشروع مباشرة.">
 <meta property="og:title" content="فارس — Fares Portfolio">
 <meta property="og:description" content="متاجر إلكترونية • منصات ويب • منتجات رقمية — E-commerce stores • Web platforms • Digital products">
 <meta property="og:type" content="website">
@@ -18,979 +19,610 @@
 <link rel="canonical" href="https://fares.myroehl.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@1&family=Noto+Kufi+Arabic:wght@800;900&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@300,400,500,600,700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/@dawod/thmanyah-font-web/serif-display.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/@dawod/thmanyah-font-web/sans.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@1&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --black:#0a0a09; --ink:#111110; --white:#f7f4ee; --paper:#f7f4ee;
-  --gray:#8b877e; --gray-dark:#3a3833; --gold:#c9a24b; --gold-bright:#e3bc5e;
-  --wa:#22c15e; --line:rgba(247,244,238,.14);
-  --kufi:"Thmanyah Serif Display",Georgia,serif;
-  --sans:"Hanken Grotesk","Thmanyah Sans",system-ui,sans-serif;
-  --serif:"Thmanyah Serif Display",Georgia,serif;
-  --clash:"Clash Display","Hanken Grotesk",system-ui,sans-serif;
-  --instrument:"Instrument Serif",Georgia,serif;
-  --kufi-geo:"Noto Kufi Arabic","Thmanyah Sans",system-ui,sans-serif;
+  --ink:#0b0a08; --ink-2:#151209; --ink-3:#1e1910;
+  --cream:#f4ecdb; --cream-2:#eadfc6;
+  --gold:#c9a24b; --gold-bright:#e6cb7f; --gold-deep:#9a7a30;
+  --paper-text:#2a2113; --paper-muted:#5d4f35;
+  --dark-text:#f6f0e0; --dark-muted:#cfc2a4;
+  --line-dark:rgba(201,162,75,.28); --line-cream:rgba(42,33,19,.16);
+  --radius:1.4rem;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--white);font-family:var(--sans);overflow-x:hidden;line-height:1.7}
-::selection{background:var(--gold);color:#141005}
-:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:4px}
-img{display:block;max-width:100%}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{
+  font-family:"Tajawal",system-ui,sans-serif;
+  background:var(--ink);color:var(--dark-text);
+  font-size:1.0625rem;line-height:1.75;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:.35rem}
+img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-section{scroll-margin-top:92px}
-.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.wrap{width:min(74rem,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:"Amiri",serif;font-weight:700;line-height:1.25;text-wrap:balance}
+.it{font-style:italic;color:var(--gold)}
+.cream .it{color:var(--gold-deep)}
+.eyebrow{
+  font-size:.78rem;font-weight:700;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:.7rem;
+}
+.eyebrow::before{content:"";width:2.2rem;height:1px;background:var(--gold)}
+.cream .eyebrow{color:var(--gold-deep)}
+.cream .eyebrow::before{background:var(--gold-deep)}
+.sec{padding-block:clamp(4.5rem,10vw,7.5rem);position:relative}
+section[id]{scroll-margin-top:5.2rem}
+.sec-head{margin-bottom:clamp(2.2rem,5vw,3.6rem)}
+.sec-head h2{font-size:clamp(2.4rem,6.5vw,4.2rem);margin-top:1rem}
+.sec-head p{max-width:38rem;margin-top:1rem;color:var(--dark-muted)}
+.cream{background:var(--cream);color:var(--paper-text)}
+.cream .sec-head p{color:var(--paper-muted)}
 
-/* ---------- header ---------- */
-header{position:fixed;inset-inline:0;top:0;z-index:60;transform:translateY(-110%);transition:transform .45s cubic-bezier(.22,1,.36,1);
-  background:rgba(10,10,9,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header.show{transform:none}
-.header-in{display:flex;align-items:center;gap:18px;min-height:64px}
-.logo{font-family:var(--kufi);font-weight:700;font-size:1.25rem;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:var(--white)}
-.logo-svg{display:block;height:30px;width:auto}
-html[lang="ar"] .logo-text{display:none}
-html[lang="en"] .logo-svg{display:none}
-.hero-logo{display:inline-flex;align-items:center;color:var(--white)}
-.hero-logo .logo-svg{height:44px}
-html[lang="ar"] .hero-logo-text{display:none}
-html[lang="en"] .hero-logo .logo-svg{display:none}
-.logo .ast{color:var(--gold)}
-nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
-nav a{padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;font-size:.95rem;color:#d8d3c8;border-radius:999px}
-nav a:hover,nav a.active{color:var(--gold-bright)}
-.lang-btn{min-height:44px;padding:8px 18px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold-bright);
-  font-family:var(--sans);font-size:.95rem;font-weight:600;cursor:pointer;white-space:nowrap}
-.lang-btn:hover{background:var(--gold);color:#141005}
-@media(max-width:640px){nav{display:none}}
+/* ---------- nav ---------- */
+header{
+  position:fixed;inset-inline:0;top:0;z-index:60;
+  padding-top:env(safe-area-inset-top);
+  background:linear-gradient(180deg,rgba(11,10,8,.88),rgba(11,10,8,.55) 70%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.9rem}
+.logo{font-family:"Amiri",serif;font-size:1.7rem;font-weight:700;display:flex;align-items:center;gap:.45rem;min-height:44px}
+.logo svg{width:1.05rem;height:1.05rem;color:var(--gold);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pill-nav{
+  display:flex;gap:.25rem;padding:.32rem;border-radius:999px;
+  border:1px solid var(--line-dark);
+  background:rgba(21,18,9,.55);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.pill-nav a{
+  padding:.5rem 1.05rem;border-radius:999px;font-weight:500;font-size:.98rem;
+  color:var(--dark-muted);transition:color .3s,background .3s;min-height:44px;
+  display:inline-flex;align-items:center;
+}
+.pill-nav a:hover,.pill-nav a.active{color:var(--ink);background:var(--gold)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  min-height:52px;padding:.8rem 1.7rem;border-radius:999px;
+  font-family:inherit;font-size:1.02rem;font-weight:700;cursor:pointer;
+  border:1px solid transparent;transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s;
+}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));color:var(--ink)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line-dark);color:var(--dark-text);background:rgba(21,18,9,.4)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright)}
+.btn svg{width:1.1rem;height:1.1rem;flex:none}
+.nav-cta{min-height:48px;padding:.65rem 1.35rem}
+.burger{
+  display:none;width:48px;height:48px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--line-dark);background:rgba(21,18,9,.55);color:var(--dark-text);
+  align-items:center;justify-content:center;
+}
+.burger svg{width:1.3rem;height:1.3rem}
+.mobile-menu{
+  display:none;flex-direction:column;gap:.35rem;
+  margin:0 1.25rem 1rem;padding:1rem;border-radius:var(--radius);
+  border:1px solid var(--line-dark);background:rgba(15,13,8,.96);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:.8rem 1rem;border-radius:.8rem;font-weight:600;min-height:52px;display:flex;align-items:center}
+.mobile-menu a:active,.mobile-menu a.active{background:var(--ink-3);color:var(--gold-bright)}
 
 /* ---------- hero ---------- */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:96px 0 64px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(60% 45% at 78% 8%,rgba(201,162,75,.20),transparent 65%),
-  radial-gradient(45% 35% at 8% 95%,rgba(201,162,75,.10),transparent 60%)}
-.hero .wrap{position:relative}
-.hero-top{display:flex;justify-content:space-between;gap:16px;color:var(--gray);font-size:.9rem;letter-spacing:.08em;margin-bottom:2vh;flex-wrap:wrap}
-.hero-name{font-family:var(--kufi);font-weight:400;font-size:clamp(5rem,30vw,21rem);line-height:1.3;color:var(--white);white-space:nowrap}
-@media(max-width:640px){.hero-top .mid{display:none}}
-html[lang="en"] .hero-name{font-family:var(--serif);font-weight:400;font-size:clamp(4.5rem,17vw,13rem);letter-spacing:.02em;line-height:1.15}
-.hero-portfolio{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,6.2vw,3.6rem);letter-spacing:.42em;color:var(--gold-bright);margin-top:1vh}
-.hero-roles{margin-top:3.5vh;font-size:clamp(1rem,2.6vw,1.3rem);color:#ddd8cd;letter-spacing:.04em}
-.hero-roles .dot{color:var(--gold);padding-inline:6px}
-.hero-row{display:flex;align-items:center;gap:22px;margin-top:5vh;flex-wrap:wrap}
-.scroll-btn{width:76px;height:76px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold-bright);
-  transition:background .3s,color .3s,transform .3s}
-.scroll-btn:hover{background:var(--gold);color:#141005;transform:translateY(4px)}
-.scroll-btn svg{width:28px;height:28px}
-html[dir="rtl"] .scroll-btn svg{transform:scaleX(-1)}
-.hero-note{color:var(--gray);max-width:34ch;font-size:1rem}
+.hero{
+  position:relative;overflow:hidden;
+  padding-top:calc(7.5rem + env(safe-area-inset-top));
+  background:
+    radial-gradient(60rem 34rem at 85% -10%,rgba(201,162,75,.16),transparent 60%),
+    radial-gradient(44rem 30rem at 0% 110%,rgba(201,162,75,.10),transparent 60%),
+    var(--ink);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hero h1{font-size:clamp(3.6rem,10vw,6.8rem);line-height:1.12;margin-top:1.1rem}
+.hero .role{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(1.25rem,2.6vw,1.6rem);color:var(--gold-bright);margin-top:.6rem;letter-spacing:.02em}
+.hero .lede{color:var(--dark-muted);max-width:33rem;margin-top:1.2rem;font-size:1.13rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.avail{display:flex;align-items:center;gap:.6rem;margin-top:1.7rem;color:var(--dark-muted);font-size:.98rem}
+.avail .dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--gold);flex:none;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,75,.55)}50%{box-shadow:0 0 0 .55rem rgba(201,162,75,0)}}
+.hero-photo{position:relative;min-height:34rem}
+.hero-photo .glow{
+  position:absolute;inset:8% 4% 0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(201,162,75,.38),rgba(201,162,75,.10) 55%,transparent 72%);
+  filter:blur(10px);animation:drift 9s ease-in-out infinite alternate;
+}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-1.4rem,1rem) scale(1.07)}}
+.hero-photo img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,#000 62%,transparent 98%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+  mask-composite:intersect;
+}
+.hero-photo .ring{
+  position:absolute;inset:auto 6% 4% auto;width:8.5rem;height:8.5rem;border-radius:50%;
+  border:1px solid var(--line-dark);display:grid;place-items:center;text-align:center;
+  font-size:.72rem;letter-spacing:.28em;color:var(--gold-bright);line-height:1.9;
+  background:rgba(11,10,8,.45);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  animation:floaty 7s ease-in-out infinite alternate;
+}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-.7rem)}}
 
-/* ---------- salam / fan: sticky scroll story (reference motion) ---------- */
-.salam{--p:0;--b:0;--ci:0;position:relative;height:240svh;padding:0}
-.salam-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
-.salam-sticky>*{grid-area:1/1}
-.salam h2{position:relative;z-index:5;pointer-events:none;font-family:var(--kufi-geo);font-weight:900;font-size:clamp(2.6rem,11.5vw,8.5rem);line-height:1.35;text-align:center;white-space:nowrap;
-  opacity:var(--b);transform:translateY(calc((1 - var(--b)) * 12vh)) scale(calc(.88 + var(--b) * .12));will-change:transform,opacity}
-html[lang="en"] .salam h2{font-family:var(--serif);font-size:clamp(2.6rem,9vw,7rem)}
-.salam h2 .ast{color:var(--gold)}
-.fan{position:relative;width:100%;height:min(560px,118vw)}
-.fan-card{--spread:13vw;position:absolute;left:50%;top:50%;width:min(300px,62vw);aspect-ratio:3/4.1;border-radius:18px;overflow:hidden;
-  border:1px solid rgba(201,162,75,.45);box-shadow:0 30px 60px rgba(0,0,0,.55);background:var(--ink);
-  opacity:var(--ci);will-change:transform,opacity;
-  transform:translate(-50%,-50%) translateY(calc((1 - var(--ci)) * 26vh))
-    translate(calc(var(--c) * var(--p) * var(--spread)),calc(var(--p) * (var(--c) * var(--c) - 2) * 1.1vw))
-    rotate(calc((1 - var(--p)) * var(--r0) * 1deg + var(--p) * var(--c) * 4deg))}
-.fan-card img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.fan-card.portrait img{object-position:center 32%}
-.fan-card .tag{position:absolute;inset-inline-start:12px;bottom:12px;background:rgba(10,10,9,.78);color:var(--white);
-  padding:6px 14px;border-radius:999px;font-size:.85rem;border:1px solid var(--line)}
-.fan-card.typo{display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(160deg,#171512,#0d0c0a)}
-.fan-card.typo .big{font-family:var(--instrument);font-style:italic;font-size:2.6rem;font-weight:400;color:var(--gold-bright);line-height:1.15}
-.fan-card.typo .small{color:var(--gray);margin-top:10px;font-size:.95rem}
-.fc1{--c:-1.5;--r0:-7;z-index:1}.fc2{--c:-.5;--r0:4;z-index:2}
-.fc3{--c:.5;--r0:-3;z-index:3}.fc4{--c:1.5;--r0:6;z-index:2}
-@media(max-width:720px){.fan-card{--spread:21vw}}
+/* ---------- marquee torn strip ---------- */
+.torn{
+  background:var(--ink);color:var(--cream);
+  clip-path:polygon(0 14px,3% 6px,7% 15px,12% 5px,18% 13px,24% 7px,31% 15px,38% 6px,45% 13px,52% 5px,59% 14px,66% 7px,73% 15px,80% 6px,87% 13px,93% 7px,100% 14px,100% calc(100% - 13px),96% calc(100% - 6px),90% calc(100% - 15px),84% calc(100% - 7px),77% calc(100% - 14px),70% calc(100% - 5px),63% calc(100% - 13px),56% calc(100% - 7px),49% calc(100% - 15px),42% calc(100% - 6px),35% calc(100% - 13px),28% calc(100% - 7px),21% calc(100% - 14px),14% calc(100% - 5px),8% calc(100% - 13px),4% calc(100% - 7px),0 calc(100% - 14px));
+  padding-block:2.6rem;overflow:hidden;
+}
+.marquee{display:flex;width:max-content;animation:marq 30s linear infinite}
+.marquee span{
+  font-family:"Amiri",serif;font-weight:700;white-space:nowrap;
+  font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.3;padding-inline:1.2rem;
+}
+.marquee .star{color:var(--gold);font-family:"Tajawal",sans-serif;font-size:.55em;vertical-align:.35em}
+@keyframes marq{to{transform:translateX(50%)}}
 
 /* ---------- about ---------- */
-.about{padding:10vh 0}
-.about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,6vw,80px);align-items:center}
-.about p.big{font-size:clamp(1.5rem,3.6vw,2.5rem);line-height:1.65;font-weight:500}
-.about p.big .gold{color:var(--gold-bright)}
-.about p.sub{margin-top:26px;color:#cfc9bc;font-size:1.08rem;max-width:56ch}
-.about-photo{border-radius:20px;overflow:hidden;border:1px solid rgba(201,162,75,.4);box-shadow:0 34px 70px rgba(0,0,0,.6)}
-.about-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 34%}
-@media(max-width:820px){.about-grid{grid-template-columns:1fr}.about-photo{max-width:420px}}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem)}
+.about-grid .body p{color:var(--paper-muted);margin-bottom:1.1rem;max-width:36rem}
+.about-grid .body p strong{color:var(--paper-text)}
+.signature{font-family:"Amiri",serif;font-style:italic;font-size:2.4rem;color:var(--gold-deep);margin-top:1.4rem}
+.focus{list-style:none;border-top:1px solid var(--line-cream)}
+.focus li{display:flex;gap:1.3rem;padding-block:1.35rem;border-bottom:1px solid var(--line-cream)}
+.focus .num{font-family:"Instrument Serif",serif;font-style:italic;font-size:1.35rem;color:var(--gold-deep);flex:none;padding-top:.15rem}
+.focus h3{font-size:1.45rem}
+.focus p{color:var(--paper-muted);font-size:.99rem;margin-top:.25rem}
 
-/* ---------- marquee ---------- */
-.marquee{background:var(--paper);color:#141310;overflow:hidden;padding:18px 0;direction:ltr}
-.marquee-track{display:flex;gap:0;width:max-content;animation:mq 22s linear infinite}
-.marquee span{font-family:var(--clash);font-weight:600;letter-spacing:-.02em;font-size:clamp(1.8rem,5vw,3.2rem);letter-spacing:.06em;white-space:nowrap;padding-inline-end:28px}
-.marquee .ast{color:var(--gold);font-family:var(--sans)}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-/* ---------- work ---------- */
-.work{padding:9vh 0 11vh}
-.work-item{border-top:1px solid var(--line);padding:34px 0}
-.work-item:last-child{border-bottom:1px solid var(--line)}
-.work-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
-.work-name{font-family:var(--kufi);font-weight:500;font-size:clamp(2.1rem,7.5vw,5rem);line-height:1.3;color:#55524b;transition:color .4s}
-html[lang="en"] .work-name{font-family:var(--clash);font-weight:500;letter-spacing:-.02em;text-transform:uppercase}
-.work-item.active .work-name,.work-item:hover .work-name{color:var(--white)}
-.work-kind{color:var(--gold-bright);font-size:.95rem;border:1px solid rgba(201,162,75,.5);border-radius:999px;padding:4px 14px;white-space:nowrap}
-.work-body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,64px);margin-top:14px;align-items:start}
-.work-desc{color:#cfc9bc;font-size:1.08rem;max-width:52ch}
-.work-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;color:var(--gold-bright);font-weight:600;border-bottom:1px solid var(--gold)}
-.work-preview{border-radius:16px;overflow:hidden;border:1px solid var(--line);opacity:.35;transform:scale(.97);transition:opacity .5s,transform .5s;background:var(--ink)}
-.work-item.active .work-preview,.work-item:hover .work-preview{opacity:1;transform:none}
-.work-preview img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
-.work-preview.typo{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(150deg,#191611,#0d0c0a)}
-.work-preview.typo .big{font-family:var(--instrument);font-style:italic;font-size:clamp(2rem,5vw,3.2rem);font-weight:400;color:var(--gold-bright)}
-.work-preview.typo .small{color:var(--gray)}
-.badge{display:inline-block;margin-top:10px;font-size:.82rem;color:#141005;background:var(--gold);border-radius:999px;padding:3px 12px;font-weight:600}
-@media(max-width:760px){.work-body{grid-template-columns:1fr}}
-
-/* ---------- experience (white sheet) ---------- */
-.exp{background:var(--paper);color:#171611;border-radius:36px 36px 0 0;padding:9vh 0}
-.exp h2,.services h2,.contact h2{font-family:var(--kufi);font-weight:500;font-size:clamp(2.4rem,8vw,5rem);line-height:1.3}
-html[lang="en"] .exp h2,html[lang="en"] .services h2,html[lang="en"] .contact h2{font-family:var(--clash);font-weight:300;letter-spacing:-.03em;text-transform:uppercase}
-.exp-list{margin-top:5vh}
-.exp-row{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;padding:26px 0;border-top:1px solid rgba(20,19,16,.14)}
-.exp-row:last-child{border-bottom:1px solid rgba(20,19,16,.14)}
-.exp-role{font-weight:700;font-size:1.2rem}
-.exp-what{color:#4c483f}
-@media(max-width:640px){.exp-row{grid-template-columns:1fr;gap:4px}}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.chip{border:1px solid rgba(20,19,16,.3);border-radius:999px;padding:9px 18px;font-size:.98rem;background:transparent}
-.exp h3{margin-top:6vh;font-family:var(--kufi);font-weight:500;font-size:1.4rem}
+/* ---------- works / polaroids ---------- */
+.works{background:radial-gradient(50rem 26rem at 50% -6%,rgba(201,162,75,.13),transparent 60%),var(--ink)}
+.polaroids{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(2rem,5vw,3.8rem)}
+.polaroid{
+  background:#fdfaf2;color:var(--paper-text);border-radius:.45rem;
+  padding:.85rem .85rem 0;box-shadow:0 1.6rem 3rem rgba(0,0,0,.5);
+  transform:rotate(var(--tilt,-1.6deg));
+  transition:transform .55s var(--ease),box-shadow .55s var(--ease);
+}
+.polaroid:nth-child(even){--tilt:1.5deg;transform:rotate(1.5deg) translateY(1.6rem)}
+.polaroid:hover,.polaroid:focus-within{transform:rotate(0) translateY(-.4rem);box-shadow:0 2.2rem 3.6rem rgba(0,0,0,.6)}
+.polaroid .shot{border-radius:.3rem;overflow:hidden;aspect-ratio:4/3;background:var(--ink-3)}
+.polaroid .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .8s var(--ease)}
+.polaroid:hover .shot img{transform:scale(1.045)}
+.polaroid .cap{padding:1.15rem .45rem 1.35rem}
+.polaroid .cap-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.polaroid h3{font-size:1.55rem}
+.polaroid .no{font-family:"Instrument Serif",serif;font-style:italic;color:var(--gold-deep);font-size:1.1rem;flex:none}
+.polaroid .kind{font-size:.8rem;font-weight:700;letter-spacing:.22em;color:var(--gold-deep);margin-top:.15rem}
+.polaroid p{color:var(--paper-muted);font-size:.99rem;margin-top:.55rem}
+.polaroid .visit{
+  display:inline-flex;align-items:center;gap:.45rem;margin-top:.95rem;min-height:44px;
+  font-weight:800;color:var(--paper-text);border-bottom:2px solid var(--gold);
+}
+.polaroid .visit svg{width:1rem;height:1rem;color:var(--gold-deep)}
+.polaroid .note{display:inline-block;margin-top:.95rem;color:var(--paper-muted);font-size:.92rem;font-style:italic;font-family:"Amiri",serif}
 
 /* ---------- services ---------- */
-.services{padding:10vh 0;background:var(--black)}
-.svc-row{display:flex;align-items:center;gap:18px;padding:26px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.svc-row:last-of-type{border-bottom:1px solid var(--line)}
-.svc-row .ast{color:var(--gold);font-size:1.4rem}
-.svc-name{font-family:var(--kufi);font-weight:500;font-size:clamp(1.4rem,4.5vw,2.4rem)}
-html[lang="en"] .svc-name{font-family:var(--clash);font-weight:500;letter-spacing:-.01em}
-.svc-desc{color:var(--gray);margin-inline-start:auto;max-width:38ch}
-@media(max-width:760px){.svc-desc{margin-inline-start:0;width:100%}}
+.svc{border-top:1px solid var(--line-cream)}
+.svc-item{border-bottom:1px solid var(--line-cream)}
+.svc-btn{
+  width:100%;display:flex;align-items:center;gap:1.2rem;text-align:start;
+  background:none;border:0;cursor:pointer;font-family:inherit;color:inherit;
+  padding-block:1.35rem;min-height:64px;
+}
+.svc-btn .num{font-family:"Instrument Serif",serif;font-style:italic;color:var(--gold-deep);font-size:1.2rem;flex:none}
+.svc-btn h3{font-size:clamp(1.4rem,3.4vw,1.9rem);flex:1}
+.svc-btn .plus{
+  width:2.6rem;height:2.6rem;flex:none;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line-cream);transition:transform .45s var(--ease),background .3s,color .3s;
+}
+.svc-btn .plus svg{width:1.05rem;height:1.05rem}
+.svc-item.open .plus{transform:rotate(45deg);background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.svc-panel{max-height:0;overflow:hidden;transition:max-height .55s var(--ease)}
+.svc-panel .inner{padding:0 3.4rem 1.6rem 0;color:var(--paper-muted);max-width:42rem}
+.svc-panel a{display:inline-flex;align-items:center;gap:.4rem;margin-top:.7rem;min-height:44px;font-weight:800;color:var(--paper-text);border-bottom:2px solid var(--gold)}
 
 /* ---------- contact ---------- */
-.contact{padding:10vh 0 8vh}
-.contact h2 .gold{color:var(--gold-bright)}
-.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,6vw,72px);margin-top:5vh;align-items:start}
-@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
-.field label{display:block;margin-bottom:8px;font-weight:600}
-.field{margin-bottom:22px}
-input[type=text],textarea{width:100%;background:#141311;border:1px solid var(--line);border-radius:14px;color:var(--white);
-  padding:15px 18px;font-family:var(--sans);font-size:1.05rem;min-height:52px}
-textarea{min-height:120px;resize:vertical}
-input::placeholder,textarea::placeholder{color:#7d786c}
-.svc-chips{display:flex;flex-wrap:wrap;gap:10px}
-.svc-chip{min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--white);
-  font-family:var(--sans);font-size:1rem;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.svc-chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#141005;font-weight:700}
-.wa-send{display:inline-flex;align-items:center;gap:12px;background:var(--wa);color:#06280f;font-weight:700;font-size:1.1rem;
-  border:none;border-radius:999px;padding:16px 34px;min-height:56px;cursor:pointer;font-family:var(--sans)}
-.wa-send:hover{filter:brightness(1.07)}
-.wa-send svg{width:24px;height:24px;flex:none}
-.form-hint{color:#e8a13a;margin-top:14px;min-height:1.6em}
-.contact-side{color:#cfc9bc;font-size:1.08rem}
-.contact-side .row{padding:16px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.contact-side .k{color:var(--gray)}
-.contact-side a{color:var(--gold-bright);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.contact{background:radial-gradient(46rem 26rem at 88% 0%,rgba(201,162,75,.15),transparent 60%),var(--ink)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.contact-info p{color:var(--dark-muted);max-width:30rem;margin-top:1rem}
+.contact-rows{margin-top:2rem;border-top:1px solid var(--line-dark)}
+.contact-rows a,.contact-rows .row{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding-block:1.05rem;border-bottom:1px solid var(--line-dark);min-height:56px;
+}
+.contact-rows .k{font-size:.8rem;font-weight:700;letter-spacing:.24em;color:var(--gold)}
+.contact-rows .v{font-weight:700}
+.contact-rows a:hover .v{color:var(--gold-bright)}
+.form-card{
+  border:1px solid var(--line-dark);border-radius:var(--radius);
+  background:linear-gradient(165deg,var(--ink-3),var(--ink-2));
+  padding:clamp(1.5rem,4vw,2.3rem);
+  box-shadow:0 2rem 3.4rem rgba(0,0,0,.45);
+}
+.form-card h3{font-size:1.8rem;margin-bottom:1.4rem}
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-weight:700;margin-bottom:.45rem;font-size:.98rem}
+.field input,.field select,.field textarea{
+  width:100%;font-family:inherit;font-size:1.02rem;color:var(--dark-text);
+  background:rgba(11,10,8,.55);border:1px solid var(--line-dark);border-radius:.85rem;
+  padding:.85rem 1rem;min-height:54px;transition:border-color .3s;
+}
+.field textarea{min-height:7rem;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.field input::placeholder,.field textarea::placeholder{color:#9c8f6f}
+.form-card .btn{width:100%}
+.form-note{color:var(--dark-muted);font-size:.92rem;margin-top:.9rem;text-align:center}
 
 /* ---------- footer ---------- */
-footer{border-top:1px solid var(--line);padding:7vh 0 110px;overflow:hidden}
-.footer-name{font-family:var(--kufi);font-weight:400;font-size:clamp(4.5rem,20vw,15rem);line-height:1.2;text-align:center;color:var(--white)}
-html[lang="en"] .footer-name{font-family:var(--serif);font-size:clamp(3.5rem,14vw,11rem)}
-.footer-name .ast{color:var(--gold)}
-.footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--gray);margin-top:3vh;font-size:.95rem}
+footer{border-top:1px solid var(--line-dark);padding-block:2.6rem calc(2.2rem + env(safe-area-inset-bottom));background:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:space-between}
+.foot .big{font-family:"Amiri",serif;font-size:2rem;font-weight:700}
+.foot nav{display:flex;flex-wrap:wrap;gap:1.3rem}
+.foot nav a{color:var(--dark-muted);min-height:44px;display:inline-flex;align-items:center}
+.foot nav a:hover{color:var(--gold-bright)}
+.foot .fine{color:var(--dark-muted);font-size:.92rem;width:100%;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:space-between}
 
-/* ---------- floating ---------- */
-.float-btns{position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;display:flex;flex-direction:column;gap:12px}
-.float-btn{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);
-  background:rgba(20,19,17,.9);color:var(--white);cursor:pointer;transition:opacity .3s,transform .3s}
-.float-btn.wa{background:var(--wa);color:#06280f;border:none}
-.float-btn svg{width:26px;height:26px}
-#toTop{opacity:0;pointer-events:none;transform:translateY(8px)}
-#toTop.show{opacity:1;pointer-events:auto;transform:none}
-
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
-.reveal.in{opacity:1;transform:none}
-
-
-/* ---------- مكونات 3D: aurora hero ---------- */
-@property --spot-x{syntax:"<length>";inherits:false;initial-value:0px}
-@property --amb-x{syntax:"<length>";inherits:false;initial-value:0px}
-.hero::before{content:"";position:absolute;inset:-25% -30%;z-index:0;pointer-events:none;opacity:.62;
-  background:
-    repeating-linear-gradient(100deg,rgba(10,10,9,.92) 0 7%,transparent 10% 12%,rgba(10,10,9,.92) 16% 23%),
-    repeating-linear-gradient(100deg,#8a6414 0%,#d4af37 9%,#f5d98a 15%,#c9a24b 21%,#7a5510 27%,#d4af37 34%,#8a6414 42%);
-  background-size:100% 100%,220% 100%;
-  -webkit-mask-image:radial-gradient(ellipse 75% 62% at 82% 6%,#000 26%,transparent 72%);
-          mask-image:radial-gradient(ellipse 75% 62% at 82% 6%,#000 26%,transparent 72%);
-  animation:aurora-drift 26s ease-in-out infinite alternate;will-change:transform}
-.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(55% 42% at 80% 4%,rgba(227,188,94,.34),transparent 66%),
-    radial-gradient(42% 34% at 6% 96%,rgba(184,110,32,.20),transparent 62%),
-    linear-gradient(to bottom,transparent 62%,rgba(10,10,9,.88) 100%);
-  animation:aurora-glow 11s ease-in-out infinite alternate}
-.hero .wrap{z-index:1}
-@keyframes aurora-drift{from{transform:translate3d(-3.5%,-1.5%,0) rotate(-1.2deg)}to{transform:translate3d(3.5%,2%,0) rotate(1.2deg)}}
-@keyframes aurora-glow{from{opacity:.72}to{opacity:1}}
-
-/* ---------- مكونات 3D: spotlight navbar ---------- */
-header{--spot-x:50%;--amb-x:50%;overflow:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),--spot-x .22s ease-out,--amb-x .55s cubic-bezier(.22,1,.36,1)}
-header::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .35s;
-  background:radial-gradient(190px circle at var(--spot-x) 118%,rgba(227,188,94,.34),rgba(201,162,75,.12) 46%,transparent 72%)}
-header.spot-on::before{opacity:1}
-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;z-index:0;pointer-events:none;
-  background:radial-gradient(90px circle at var(--amb-x) 50%,rgba(227,188,94,.95),transparent 72%)}
-.header-in{position:relative;z-index:1}
-nav a{transition:color .25s,text-shadow .25s}
-nav a:hover,nav a.active{text-shadow:0 0 18px rgba(227,188,94,.55)}
-
-/* ---------- مكونات 3D: expandable bento services ---------- */
-.bento-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:5vh;align-items:start}
-.bento-card{border:1px solid var(--line);border-radius:22px;padding:8px 24px 14px;position:relative;overflow:hidden;
-  background:linear-gradient(160deg,rgba(247,244,238,.045),rgba(247,244,238,.012) 55%,transparent);
-  transition:border-color .45s,background .45s,box-shadow .45s,opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
-.bento-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;
-  background:radial-gradient(420px circle at 88% -10%,rgba(227,188,94,.22),transparent 62%)}
-.bento-card.expanded{grid-column:span 2;border-color:rgba(201,162,75,.65);box-shadow:0 24px 50px rgba(0,0,0,.45)}
-.bento-card.expanded::before{opacity:1}
-.bento-head{width:100%;display:flex;align-items:center;gap:14px;min-height:64px;padding:14px 0;background:none;border:none;
-  color:inherit;font-family:inherit;text-align:start;cursor:pointer;position:relative;z-index:1}
-.bento-head .ast{color:var(--gold);font-size:1.35rem;flex:none}
-.bento-head .svc-name{font-size:clamp(1.25rem,2.6vw,1.8rem);line-height:1.45}
-.bento-plus{margin-inline-start:auto;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(201,162,75,.55);
-  display:grid;place-items:center;color:var(--gold-bright);font-size:1.3rem;line-height:1;transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s,color .3s}
-.bento-card.expanded .bento-plus{transform:rotate(45deg);background:var(--gold);color:#141005}
-.bento-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1);position:relative;z-index:1}
-.bento-card.expanded .bento-body{grid-template-rows:1fr}
-.bento-body-in{overflow:hidden;min-height:0;opacity:0;transition:opacity .45s ease .08s}
-.bento-card.expanded .bento-body-in{opacity:1}
-.bento-card .svc-desc{margin:2px 0 0;max-width:52ch;color:#d8d3c8;font-size:1.04rem}
-.bento-more{margin-top:10px;color:var(--gray);max-width:56ch}
-.bento-cta{display:inline-flex;align-items:center;gap:8px;margin:18px 0 12px;min-height:48px;padding:11px 26px;border-radius:999px;
-  border:none;background:var(--gold);color:#141005;font-family:var(--sans);font-weight:700;font-size:1rem;cursor:pointer;transition:filter .25s,transform .25s}
-.bento-cta:hover{filter:brightness(1.1);transform:translateY(-1px)}
-@media(max-width:980px){.bento-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.bento-grid{grid-template-columns:1fr}.bento-card.expanded{grid-column:span 1}}
-
-
-/* ---------- Aceternity-style: background beams (hero) ---------- */
-.hero-beams{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.8}
-.hero-beams svg{width:100%;height:100%;display:block}
-.beam-base{fill:none;stroke:rgba(201,162,75,.10);stroke-width:1}
-.beam-flow{fill:none;stroke:url(#beamGrad);stroke-width:1.6;stroke-linecap:round;
-  stroke-dasharray:130 980;animation:beam-travel 9s linear infinite}
-.beam-flow.b2{animation-duration:12s;animation-delay:-4s}
-.beam-flow.b3{animation-duration:10.5s;animation-delay:-7s}
-.beam-flow.b4{animation-duration:14s;animation-delay:-2s}
-@keyframes beam-travel{from{stroke-dashoffset:1110}to{stroke-dashoffset:0}}
-
-/* ---------- Aceternity-style: 3D card tilt (work previews) ---------- */
-.work-body{perspective:1100px}
-.work-preview{position:relative;transform-style:preserve-3d;will-change:transform}
-.work-preview::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(245,217,138,.20),transparent 62%)}
-.work-preview.tilting{opacity:1;transition:transform .14s ease-out,opacity .5s}
-.work-preview.tilting::after{opacity:1}
-.work-preview img{transition:transform .35s ease-out}
-.work-preview.tilting img{transform:scale(1.045) translate3d(var(--px,0px),var(--py,0px),0)}
-
-/* ---------- Aceternity-style: lamp + meteors (contact) ---------- */
-.contact{position:relative;overflow:hidden}
-.contact .wrap{position:relative;z-index:1}
-.meteors{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.meteors span{position:absolute;top:-6%;left:var(--x);width:110px;height:2px;border-radius:999px;opacity:0;
-  background:linear-gradient(90deg,#fff7e0,rgba(227,188,94,.85) 22%,transparent);
-  filter:drop-shadow(0 0 6px rgba(227,188,94,.65));
-  animation:meteor-fall var(--dur,9s) linear infinite;animation-delay:var(--d,0s)}
-@keyframes meteor-fall{
-  0%{transform:translate3d(90px,-50px,0) rotate(-38deg);opacity:0}
-  10%{opacity:.75}
-  55%{opacity:.5}
-  100%{transform:translate3d(-280px,340px,0) rotate(-38deg);opacity:0}}
-.lamp-head{display:inline-block;position:relative;max-width:100%}
-.lamp{position:relative;height:104px;margin-bottom:-26px;pointer-events:none}
-.lamp-cone{position:absolute;left:50%;top:26px;width:min(460px,96%);height:92px;transform:translateX(-50%);
-  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);
-  background:linear-gradient(to bottom,rgba(227,188,94,.34),rgba(201,162,75,.10) 55%,transparent);
-  -webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 96%);
-          mask-image:linear-gradient(to bottom,#000 30%,transparent 96%);
-  animation:lamp-breathe 6s ease-in-out infinite alternate}
-.lamp-line{position:absolute;left:50%;top:24px;width:min(300px,72%);height:2px;transform:translateX(-50%);border-radius:999px;
-  background:linear-gradient(90deg,transparent,#f5d98a 28%,#fff3cf 50%,#f5d98a 72%,transparent);
-  box-shadow:0 0 18px 3px rgba(227,188,94,.55),0 10px 34px 8px rgba(201,162,75,.28)}
-.lamp-glow{position:absolute;left:50%;top:2px;width:150px;height:52px;transform:translateX(-50%);border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(245,217,138,.5),transparent 68%)}
-@keyframes lamp-breathe{from{opacity:.75}to{opacity:1}}
-@media(max-width:640px){.lamp{height:84px}.lamp-cone{height:74px}.meteors span{width:76px}}
-
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
-  .marquee-track{animation:none}
-  .reveal{opacity:1;transform:none}
-  .hero::before,.hero::after{animation:none}
-  .beam-flow,.lamp-cone{animation:none}
-  .beam-flow{opacity:.35}
-  .meteors{display:none}
-  .work-preview,.work-preview img{transition:none}
+/* floating whatsapp */
+.wa-float{
+  position:fixed;z-index:55;inset-inline-start:1.1rem;
+  bottom:calc(1.1rem + env(safe-area-inset-bottom));
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));color:var(--ink);
+  box-shadow:0 1rem 2rem rgba(0,0,0,.5);transition:transform .35s var(--ease);
 }
+.wa-float:active{transform:scale(.93)}
+.wa-float svg{width:1.65rem;height:1.65rem}
 
-/* ---------- iOS/touch motion: visible without hover ---------- */
-header{ -webkit-backdrop-filter:blur(14px); }
+/* reveal */
+.rv{opacity:0;transform:translateY(1.6rem);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv,html:not(.js) .rv{opacity:1;transform:none}
+
+@media (max-width:62rem){
+  .pill-nav{display:none}
+  .burger{display:inline-flex}
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-photo{min-height:26rem;order:-1;margin-top:-1rem}
+  .hero{padding-top:calc(6.2rem + env(safe-area-inset-top))}
+}
+@media (max-width:44rem){
+  .polaroids{grid-template-columns:1fr}
+  .polaroid:nth-child(even){transform:rotate(1.2deg)}
+  .nav-cta{display:none}
+  .hero-photo{min-height:21rem}
+  .hero-photo .ring{width:6.8rem;height:6.8rem;font-size:.62rem}
+  .svc-panel .inner{padding-inline-start:0}
+  .wa-float{width:52px;height:52px}
+  .wrap{width:calc(100% - 2.2rem)}
+}
 @media (hover:none){
-  .hero::before{opacity:.78;animation-duration:12s}
-  .hero::after{animation-duration:6s}
-  header::before{opacity:.55;animation:ios-spot-drift 7s ease-in-out infinite alternate}
-  .bento-card::before{opacity:.5;animation:ios-bento-drift 8s ease-in-out infinite alternate}
-  .beam-flow{stroke-width:2.2;animation-duration:5.5s}
-  .beam-flow.b2{animation-duration:7s}.beam-flow.b3{animation-duration:6.2s}.beam-flow.b4{animation-duration:8s}
-  .meteors span{animation-duration:5s}
-  .lamp-cone{animation:ios-lamp-breathe 4.5s ease-in-out infinite alternate}
-  .work-preview::after{opacity:.55;animation:ios-bento-drift 9s ease-in-out infinite alternate}
-  .work-preview img{animation:ios-work-float 7s ease-in-out infinite alternate}
-  .marquee-track{animation-duration:16s}
+  .polaroid:active{transform:rotate(0) scale(.99)}
 }
-@keyframes ios-spot-drift{from{transform:translateX(-16%)}to{transform:translateX(16%)}}
-@keyframes ios-bento-drift{from{transform:translate3d(-4%,-2%,0)}to{transform:translate3d(4%,3%,0)}}
-@keyframes ios-lamp-breathe{from{opacity:.7;transform:translateX(-50%) scaleX(.94)}to{opacity:1;transform:translateX(-50%) scaleX(1.05)}}
-@keyframes ios-work-float{from{transform:scale(1.01)}to{transform:scale(1.06) translateY(-4px)}}
-@media (prefers-reduced-motion: reduce){
-  header::before,.bento-card::before,.work-preview::after,.work-preview img{animation:none!important}
-}
-
-/* ---------- iOS real-device fixes (clipping / overlap / safe-area / first paint) ---------- */
-/* Instant identity background: no white first paint or overscroll flash. */
-html{background:#0a0a09;color-scheme:dark;scroll-padding-bottom:calc(156px + env(safe-area-inset-bottom,0px))}
-body{overflow-x:hidden;overflow-x:clip}
-header{padding-top:env(safe-area-inset-top,0px)}
-.hero{padding-top:calc(96px + env(safe-area-inset-top,0px))}
-/* Grid column must never be sized by the nowrap greeting (it stretched the fan). */
-.salam-sticky{grid-template-columns:minmax(0,1fr)}
-.salam h2{max-width:calc(100vw - 32px);padding-inline:.12em;line-height:1.5}
-/* Floating buttons clear the home indicator; footer content can always
-   scroll fully clear of the fixed button stack (56+12+56 + offset). */
-.float-btns{bottom:calc(16px + env(safe-area-inset-bottom,0px));
-  inset-inline-end:calc(16px + max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)))}
-footer{padding-bottom:calc(168px + env(safe-area-inset-bottom,0px))}
-.contact{padding-bottom:calc(8vh + 56px)}
-h1,h2,h3,.work-name,.svc-name,.footer-name{overflow-wrap:break-word}
-@media(max-width:900px){
-  /* One full SELECTED WORK unit must fit the viewport: vw-sized (immune to
-     enlarged root font), safe letter-spacing, no edge clipping of the unit. */
-  .marquee span{font-size:clamp(15px,4.6vw,3.2rem);letter-spacing:.03em;line-height:1.45;padding-inline-end:20px}
-}
-@media(max-width:720px){
-  /* vw/px clamps, not rem minimums: a 150% root font must not defeat them. */
-  .hero-name{font-size:clamp(60px,26vw,21rem);line-height:1.35;padding-block:.04em}
-  html[lang="en"] .hero-name{font-size:clamp(52px,15vw,13rem)}
-  .hero-portfolio{font-size:clamp(17px,5.6vw,3.6rem);letter-spacing:.32em;line-height:1.5}
-  .footer-name{font-size:clamp(54px,17vw,15rem);line-height:1.35;padding-block:.04em}
-  html[lang="en"] .footer-name{font-size:clamp(46px,13vw,11rem)}
-  .work-name{font-size:clamp(27px,7.5vw,5rem);line-height:1.45}
-  .exp h2,.services h2,.contact h2{font-size:clamp(31px,8vw,5rem);line-height:1.45}
-  /* Greeting and fan in flow, one above the other: no overlap with the
-     portrait card at any scroll position; motion vars/transform unchanged
-     in kind (rise + scale), only the travel distance is shorter. */
-  .salam-sticky{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
-    padding:calc(76px + env(safe-area-inset-top,0px)) 16px calc(22px + env(safe-area-inset-bottom,0px))}
-  .salam h2{order:1;flex:none;white-space:normal;font-size:clamp(26px,9.4vw,8.5rem);
-    transform:translateY(calc((1 - var(--b)) * 6vh)) scale(calc(.88 + var(--b) * .12))}
-  html[lang="en"] .salam h2{font-size:clamp(26px,9vw,7rem)}
-  .fan{order:2;flex:none;width:100%;height:min(400px,104vw,52svh)}
-  .fan-card{--spread:15.2vw}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .rv{opacity:1;transform:none}
+  .marquee{animation:none;flex-wrap:wrap;width:auto}
 }
 </style>
-<noscript><style>
-.reveal{opacity:1!important;transform:none!important}
-.salam{--b:1;--ci:1;--p:.62}
-header{transform:none}
-</style></noscript>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 
-<header id="siteHeader">
-  <div class="wrap header-in">
-    <a class="logo" href="#top" aria-label="فارس — FARES"><svg class="logo-svg" viewBox="0 0 220 90" role="img" aria-label="فارس" focusable="false"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="square"><path d="M196 34h-24v24h24z"/><path d="M196 58v14h-34"/><path d="M150 12v60"/><path d="M122 40v34q0 12-14 12h-6"/><path d="M84 42v30M62 42v30M40 42v30q0 14-16 14h-8M84 72H40"/></g><rect x="178" y="10" width="12" height="12" fill="currentColor"/></svg><span class="logo-text" data-ar="فارس" data-en="FARES">فارس</span> <span class="ast">✳</span></a>
-    <nav aria-label="Primary">
-      <a href="#about" data-ar="عنّي" data-en="About">عنّي</a>
-      <a href="#work" data-ar="أعمالي" data-en="Work">أعمالي</a>
-      <a href="#experience" data-ar="خبرتي" data-en="Experience">خبرتي</a>
-      <a href="#services" data-ar="خدماتي" data-en="Services">خدماتي</a>
-      <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="فارس — الرئيسية">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/></svg>
+      فارس
+    </a>
+    <nav class="pill-nav" aria-label="التنقل الرئيسي">
+      <a href="#top" class="active">الرئيسية</a>
+      <a href="#about">عنّي</a>
+      <a href="#work">أعمالي</a>
+      <a href="#services">خدماتي</a>
+      <a href="#contact">تواصل</a>
     </nav>
-    <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+    <a class="btn btn-gold nav-cta" href="https://wa.me/201212275273" target="_blank" rel="noopener">لنبدأ مشروعك
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
+    </a>
+    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
   </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="قائمة الهاتف">
+    <a href="#top">الرئيسية</a>
+    <a href="#about">عنّي</a>
+    <a href="#work">أعمالي</a>
+    <a href="#services">خدماتي</a>
+    <a href="#contact">تواصل</a>
+  </nav>
 </header>
 
 <main id="top">
   <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero-beams" aria-hidden="true">
-      <svg viewBox="0 0 1200 720" preserveAspectRatio="none" focusable="false">
-        <defs>
-          <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#c9a24b" stop-opacity="0"/>
-            <stop offset=".55" stop-color="#e3bc5e" stop-opacity=".85"/>
-            <stop offset="1" stop-color="#fff3cf"/>
-          </linearGradient>
-        </defs>
-        <path class="beam-base" d="M-40 120 C 300 60, 620 210, 1240 90"/>
-        <path class="beam-base" d="M-40 300 C 340 220, 700 380, 1240 250"/>
-        <path class="beam-base" d="M-40 520 C 380 430, 760 590, 1240 460"/>
-        <path class="beam-base" d="M180 -40 C 420 220, 760 330, 1080 760"/>
-        <path class="beam-flow" d="M-40 120 C 300 60, 620 210, 1240 90"/>
-        <path class="beam-flow b2" d="M-40 300 C 340 220, 700 380, 1240 250"/>
-        <path class="beam-flow b3" d="M-40 520 C 380 430, 760 590, 1240 460"/>
-        <path class="beam-flow b4" d="M180 -40 C 420 220, 760 330, 1080 760"/>
-      </svg>
-    </div>
-    <div class="wrap">
-      <div class="hero-top">
-        <span class="hero-logo"><svg class="logo-svg" viewBox="0 0 220 90" role="img" aria-label="فارس" focusable="false"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="square"><path d="M196 34h-24v24h24z"/><path d="M196 58v14h-34"/><path d="M150 12v60"/><path d="M122 40v34q0 12-14 12h-6"/><path d="M84 42v30M62 42v30M40 42v30q0 14-16 14h-8M84 72H40"/></g><rect x="178" y="10" width="12" height="12" fill="currentColor"/></svg><span class="hero-logo-text">© <span data-ar="فارس" data-en="FARES">فارس</span></span></span>
-        <span class="mid" data-ar="مصر — أعمل مع علامات في السعودية ومصر" data-en="Egypt — working with brands in Saudi Arabia &amp; Egypt">مصر — أعمل مع علامات في السعودية ومصر</span>
-        <span>V.01</span>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">متاجر إلكترونية · منصات ويب</p>
+        <h1>فارس<br><span class="it">القرش.</span></h1>
+        <p class="role" dir="ltr">E-commerce Stores &amp; Web Platforms</p>
+        <p class="lede">أحوّل المشاريع المنزلية والعلامات الصغيرة إلى متاجر ومنصات رقمية تبيع بثقة — بهوية حقيقية، ومنتجات حقيقية، وطلب يصل صاحب المشروع مباشرة.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="#work">شاهد أعمالي</a>
+          <a class="btn btn-ghost" href="https://wa.me/201212275273" target="_blank" rel="noopener">تواصل واتساب</a>
+        </div>
+        <p class="avail"><span class="dot" aria-hidden="true"></span> أعمل من مصر مع علامات في السعودية ومصر</p>
       </div>
-      <h1 class="hero-name" data-ar="فــارس" data-en="FARES" aria-label="فارس">فــارس</h1>
-      <div class="hero-portfolio">PORTFOLIO</div>
-      <p class="hero-roles">
-        <span data-ar="متاجر إلكترونية" data-en="E-COMMERCE STORES">متاجر إلكترونية</span><span class="dot">•</span><span data-ar="منصات ويب" data-en="WEB PLATFORMS">منصات ويب</span><span class="dot">•</span><span data-ar="منتجات رقمية" data-en="DIGITAL PRODUCTS">منتجات رقمية</span>
-      </p>
-      <div class="hero-row">
-        <a class="scroll-btn" href="#salam" aria-label="Scroll down">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 11v8h-8"/></svg>
-        </a>
-        <p class="hero-note" data-ar="أبني متجرك بهويتك ومنتجاتك الحقيقية — من الفكرة حتى أول طلب." data-en="I build your store with your real identity and products — from idea to first order.">أبني متجرك بهويتك ومنتجاتك الحقيقية — من الفكرة حتى أول طلب.</p>
+      <div class="hero-photo">
+        <div class="glow" aria-hidden="true"></div>
+        <img src="fares-portrait.jpg" alt="فارس القرش" fetchpriority="high">
+        <div class="ring" aria-hidden="true">NASAQ<br>· نسق ·</div>
       </div>
     </div>
-  </section>
-
-  <!-- SALAM + FAN -->
-  <section class="salam" id="salam">
-    <div class="salam-sticky">
-      <div class="fan" id="fan" aria-hidden="true">
-        <div class="fan-card fc1"><img src="trf.jpg" alt=""><span class="tag">TRF Smart Pricing</span></div>
-        <div class="fan-card fc2"><img src="nasaq.jpg" alt=""><span class="tag">NASAQ — نسق</span></div>
-        <div class="fan-card fc3 portrait"><img src="fares-portrait.jpg" alt=""><span class="tag" data-ar="فارس" data-en="Fares">فارس</span></div>
-        <div class="fan-card fc4"><img src="store-model.jpg" alt=""><span class="tag" data-ar="نموذج متجر" data-en="Store model">نموذج متجر</span></div>
+    <div class="torn" aria-hidden="true">
+      <div class="marquee" id="marquee">
+        <span>متاجر إلكترونية <i class="star">✦</i> منصات ويب <i class="star">✦</i> <span class="it">نسق NASAQ</span> <i class="star">✦</i> طلب عبر واتساب <i class="star">✦</i></span>
       </div>
-      <h2 id="salamTitle"><span data-ar="السلام عليكم" data-en="Hello there">السلام عليكم</span> <span class="ast">✳</span></h2>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section class="about" id="about">
-    <div class="wrap about-grid">
-      <div class="reveal">
-        <p class="big" data-ar-html="أنا فارس. أحوّل المشاريع المنزلية والعلامات الصغيرة إلى <span class=&quot;gold&quot;>متاجر ومنصات رقمية</span> تبيع بثقة — بهوية حقيقية، ومنتجات حقيقية، وطلب يصل صاحب المشروع مباشرة."
-           data-en-html="I'm Fares. I turn home businesses and small brands into <span class=&quot;gold&quot;>digital stores and platforms</span> that sell with confidence — real identity, real products, orders that reach the owner directly.">
-          أنا فارس. أحوّل المشاريع المنزلية والعلامات الصغيرة إلى <span class="gold">متاجر ومنصات رقمية</span> تبيع بثقة — بهوية حقيقية، ومنتجات حقيقية، وطلب يصل صاحب المشروع مباشرة.</p>
-        <p class="sub" data-ar="أسست نسق (NASAQ) استوديو تصميم عربيًا، وبنيت ZityPay منصة متاجر وعروض في مصر، ومنصة TRF Smart Pricing لتسعير المشاريع المنزلية والصغيرة في السعودية. أعمل من مصر مع عملاء في السعودية ومصر."
-           data-en="I founded NASAQ, an Arabic-first design studio, built ZityPay, a stores-and-offers platform in Egypt, and the TRF Smart Pricing platform for home and small businesses in Saudi Arabia. I work from Egypt with clients in Saudi Arabia and Egypt.">
-          أسست نسق (NASAQ) استوديو تصميم عربيًا، وبنيت ZityPay منصة متاجر وعروض في مصر، ومنصة TRF Smart Pricing لتسعير المشاريع المنزلية والصغيرة في السعودية. أعمل من مصر مع عملاء في السعودية ومصر.</p>
+  <section class="sec cream" id="about">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="eyebrow">01 — عنّي</p>
+        <h2>أبني متاجر<br><span class="it">تبيع بثقة.</span></h2>
       </div>
-      <figure class="about-photo reveal">
-        <img src="fares-portrait.jpg" data-ar-alt="صورة فارس ببدلة سوداء وقت الغروب" data-en-alt="Portrait of Fares in a black suit at sunset" alt="صورة فارس ببدلة سوداء وقت الغروب">
-      </figure>
+      <div class="about-grid">
+        <div class="body rv">
+          <p><strong>أسست نسق (NASAQ)</strong> استوديو تصميم عربيًا، وبنيت <strong>ZityPay</strong> منصة متاجر وعروض في مصر، ومنصة <strong>TRF Smart Pricing</strong> لتسعير المشاريع المنزلية والصغيرة في السعودية.</p>
+          <p>أبني متجرك بهويتك ومنتجاتك الحقيقية — من الفكرة حتى أول طلب — بلوحة تحكم تديرها بنفسك، وطلب يصلك منظمًا على واتساب أو بدفع إلكتروني.</p>
+          <p class="signature">فارس</p>
+        </div>
+        <ul class="focus rv">
+          <li><span class="num">01</span><div><h3>متاجر بهوية حقيقية</h3><p>ألوان علامتك وخطها ومنتجاتها وأسعارها كما هي، في واجهة تليق بها.</p></div></li>
+          <li><span class="num">02</span><div><h3>منصات ولوحات تحكم</h3><p>تدير منتجاتك وأسعارك ومحتواك بنفسك، بلا اعتماد على أحد.</p></div></li>
+          <li><span class="num">03</span><div><h3>طلب ودفع منظم</h3><p>طلبات مرتبة على واتساب، وربط دفع سعودي عند الحاجة.</p></div></li>
+        </ul>
+      </div>
     </div>
   </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="mqTrack"></div>
-  </div>
 
   <!-- WORK -->
-  <section class="work" id="work">
+  <section class="sec works" id="work">
     <div class="wrap">
-      <article class="work-item">
-        <div class="work-head"><h3 class="work-name" dir="ltr">TRF Smart Pricing</h3><span class="work-kind" data-ar="منصة ويب" data-en="Web platform">منصة ويب</span></div>
-        <div class="work-body">
-          <div>
-            <p class="work-desc" data-ar="منصة تسعير للمشاريع المنزلية والصغيرة في السعودية: حاسبة تكاليف وأسعار، متجر جداول إكسل، واشتراكات — بطلب ودفع إلكتروني."
-               data-en="A pricing platform for home and small businesses in Saudi Arabia: cost &amp; price calculator, an Excel-tables store, and subscriptions — with online ordering and payment.">
-              منصة تسعير للمشاريع المنزلية والصغيرة في السعودية: حاسبة تكاليف وأسعار، متجر جداول إكسل، واشتراكات — بطلب ودفع إلكتروني.</p>
-            <a class="work-link" href="https://trfsmart.com" target="_blank" rel="noopener"><span data-ar="زيارة المشروع" data-en="Visit project">زيارة المشروع</span> ↗</a>
-          </div>
-          <div class="work-preview"><img src="trf.jpg" data-ar-alt="لقطة حقيقية من موقع TRF Smart Pricing على الهاتف" data-en-alt="Real screenshot of the TRF Smart Pricing website on mobile" alt="لقطة حقيقية من موقع TRF Smart Pricing على الهاتف" loading="lazy"></div>
-        </div>
-      </article>
-
-      <article class="work-item">
-        <div class="work-head"><h3 class="work-name" dir="ltr">ZityPay</h3><span class="work-kind" data-ar="منصة وتطبيق" data-en="Platform &amp; app">منصة وتطبيق</span></div>
-        <div class="work-body">
-          <div>
-            <p class="work-desc" data-ar="منصة اكتشاف المتاجر والعروض في مصر: متاجر ومطاعم وكافيهات بمنيوهات وأسعار محدّثة، وموقع وتطبيق أندرويد."
-               data-en="A stores-and-offers discovery platform in Egypt: stores, restaurants and cafés with up-to-date menus and prices, on web and Android.">
-              منصة اكتشاف المتاجر والعروض في مصر: متاجر ومطاعم وكافيهات بمنيوهات وأسعار محدّثة، وموقع وتطبيق أندرويد.</p>
-            <a class="work-link" href="https://zitypay.com" target="_blank" rel="noopener"><span data-ar="زيارة المشروع" data-en="Visit project">زيارة المشروع</span> ↗</a>
-          </div>
-          <div class="work-preview"><img src="zitypay.jpg" data-ar-alt="لقطة حقيقية من موقع ZityPay على الهاتف" data-en-alt="Real screenshot of the ZityPay website on mobile" alt="لقطة حقيقية من موقع ZityPay على الهاتف" loading="lazy"></div>
-        </div>
-      </article>
-
-      <article class="work-item">
-        <div class="work-head"><h3 class="work-name"><span data-ar="نسق NASAQ" data-en="NASAQ">نسق NASAQ</span></h3><span class="work-kind" data-ar="استوديو تصميم" data-en="Design studio">استوديو تصميم</span></div>
-        <div class="work-body">
-          <div>
-            <p class="work-desc" data-ar="استوديو تصميم عربي أولًا: متاجر إلكترونية بهوية العميل الحقيقية ومنتجاته، مع لوحة تحكم وطلب عبر واتساب ودفع سعودي."
-               data-en="An Arabic-first design studio: e-commerce stores built with the client's real identity and products, with an admin panel, WhatsApp ordering and Saudi payments.">
-              استوديو تصميم عربي أولًا: متاجر إلكترونية بهوية العميل الحقيقية ومنتجاته، مع لوحة تحكم وطلب عبر واتساب ودفع سعودي.</p>
-            <a class="work-link" href="https://myroehl.com" target="_blank" rel="noopener"><span data-ar="زيارة المشروع" data-en="Visit project">زيارة المشروع</span> ↗</a>
-          </div>
-          <div class="work-preview"><img src="nasaq.jpg" data-ar-alt="لقطة من موقع نسق NASAQ على الهاتف" data-en-alt="Screenshot of the NASAQ website on mobile" alt="لقطة من موقع نسق NASAQ على الهاتف" loading="lazy"></div>
-        </div>
-      </article>
-
-      <article class="work-item">
-        <div class="work-head"><h3 class="work-name" data-ar="متجر شيف خلود" data-en="Chef Kholud Store">متجر شيف خلود</h3><span class="work-kind" data-ar="متجر إلكتروني" data-en="E-commerce store">متجر إلكتروني</span></div>
-        <div class="work-body">
-          <div>
-            <p class="work-desc" data-ar="متجر ساوردو ومخبوزات بهوية العميلة وألوانها وخطها: لوحة تحكم وقاعدة بيانات للمنتجات والأسعار، إضافات ساوردو، معاينة منتج بمعرض صور، وطلب مباشر عبر واتساب."
-               data-en="A sourdough and bakery store in the client's own identity, colours and font: an admin panel and database for products and prices, sourdough add-ons, a product quick-view with photo gallery, and direct WhatsApp ordering.">
-              متجر ساوردو ومخبوزات بهوية العميلة وألوانها وخطها: لوحة تحكم وقاعدة بيانات للمنتجات والأسعار، إضافات ساوردو، معاينة منتج بمعرض صور، وطلب مباشر عبر واتساب.</p>
-            <a class="work-link" href="https://kholud.myroehl.com" target="_blank" rel="noopener"><span data-ar="زيارة المشروع" data-en="Visit project">زيارة المشروع</span> ↗</a>
-          </div>
-          <div class="work-preview"><img src="kholud.jpg" data-ar-alt="لقطة حقيقية من متجر شيف خلود على الهاتف" data-en-alt="Real screenshot of the Chef Kholud store on mobile" alt="لقطة حقيقية من متجر شيف خلود على الهاتف" loading="lazy"></div>
-        </div>
-      </article>
-
-      <article class="work-item">
-        <div class="work-head"><h3 class="work-name" data-ar="متاجر عملاء في السعودية" data-en="Client stores in Saudi Arabia">متاجر عملاء في السعودية</h3><span class="work-kind" data-ar="متاجر إلكترونية" data-en="E-commerce stores">متاجر إلكترونية</span></div>
-        <div class="work-body">
-          <div>
-            <p class="work-desc" data-ar="متاجر لعلامات سعودية في الأثاث والمخابز والحلويات: منتجات وأسعار حقيقية، سلة شراء، وطلب مباشر عبر واتساب."
-               data-en="Stores for Saudi brands in furniture, bakeries and sweets: real products and prices, a cart, and direct WhatsApp ordering.">
-              متاجر لعلامات سعودية في الأثاث والمخابز والحلويات: منتجات وأسعار حقيقية، سلة شراء، وطلب مباشر عبر واتساب.</p>
-            <span class="badge" data-ar="الصورة: نموذج تصميم" data-en="Image: design model">الصورة: نموذج تصميم</span>
-          </div>
-          <div class="work-preview"><img src="store-model.jpg" data-ar-alt="نموذج تصميم متجر إلكتروني فاخر على الهاتف" data-en-alt="Luxury e-commerce store design model on mobile" alt="نموذج تصميم متجر إلكتروني فاخر على الهاتف" loading="lazy"></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section class="exp" id="experience">
-    <div class="wrap">
-      <h2 class="reveal" data-ar="خبرتي" data-en="Experience">خبرتي</h2>
-      <div class="exp-list">
-        <div class="exp-row reveal">
-          <div class="exp-role" data-ar="مؤسس نسق — NASAQ" data-en="Founder, NASAQ">مؤسس نسق — NASAQ</div>
-          <p class="exp-what" data-ar="استوديو تصميم عربي يبني متاجر إلكترونية للعلامات السعودية بهويتها ومنتجاتها الحقيقية." data-en="Arabic-first design studio building e-commerce stores for Saudi brands with their real identity and products.">استوديو تصميم عربي يبني متاجر إلكترونية للعلامات السعودية بهويتها ومنتجاتها الحقيقية.</p>
-        </div>
-        <div class="exp-row reveal">
-          <div class="exp-role" data-ar="مؤسس ZityPay" data-en="Founder, ZityPay">مؤسس ZityPay</div>
-          <p class="exp-what" data-ar="منصة متاجر وعروض في مصر بموقع وتطبيق، ومنيوهات وأسعار محدّثة للمتاجر والمطاعم والكافيهات." data-en="Stores-and-offers platform in Egypt across web and app, with up-to-date menus and prices for stores, restaurants and cafés.">منصة متاجر وعروض في مصر بموقع وتطبيق، ومنيوهات وأسعار محدّثة للمتاجر والمطاعم والكافيهات.</p>
-        </div>
-        <div class="exp-row reveal">
-          <div class="exp-role" data-ar="بناء منصة TRF Smart Pricing" data-en="Built TRF Smart Pricing">بناء منصة TRF Smart Pricing</div>
-          <p class="exp-what" data-ar="منصة تسعير واشتراكات ومتجر جداول للمشاريع المنزلية والصغيرة، من الحاسبة حتى الدفع والتحميل." data-en="Pricing, subscriptions and a tables store for home and small businesses — from calculator to payment and download.">منصة تسعير واشتراكات ومتجر جداول للمشاريع المنزلية والصغيرة، من الحاسبة حتى الدفع والتحميل.</p>
-        </div>
-        <div class="exp-row reveal">
-          <div class="exp-role" data-ar="متاجر لعملاء في السعودية" data-en="Client stores in Saudi Arabia">متاجر لعملاء في السعودية</div>
-          <p class="exp-what" data-ar="متاجر أثاث ومخابز وحلويات بسلة شراء وطلب واتساب ولوحات تحكم يديرها صاحب المشروع بنفسه." data-en="Furniture, bakery and sweets stores with cart, WhatsApp ordering and owner-managed admin panels.">متاجر أثاث ومخابز وحلويات بسلة شراء وطلب واتساب ولوحات تحكم يديرها صاحب المشروع بنفسه.</p>
-        </div>
+      <div class="sec-head rv">
+        <p class="eyebrow">02 — أعمالي</p>
+        <h2>أعمال<br><span class="it">مختارة.</span></h2>
+        <p>مشاريع حقيقية منشورة وتعمل الآن — اضغط أي مشروع لزيارته.</p>
       </div>
-      <h3 data-ar="ما أبنيه" data-en="What I build with">ما أبنيه</h3>
-      <div class="chips">
-        <span class="chip" data-ar="متاجر إلكترونية" data-en="E-commerce stores">متاجر إلكترونية</span>
-        <span class="chip" data-ar="لوحات تحكم" data-en="Admin dashboards">لوحات تحكم</span>
-        <span class="chip" data-ar="طلب عبر واتساب" data-en="WhatsApp ordering">طلب عبر واتساب</span>
-        <span class="chip" data-ar="دفع إلكتروني" data-en="Online payments">دفع إلكتروني</span>
-        <span class="chip" data-ar="صفحات هبوط" data-en="Landing pages">صفحات هبوط</span>
-        <span class="chip" data-ar="هوية بصرية للمتجر" data-en="Store visual identity">هوية بصرية للمتجر</span>
+      <div class="polaroids">
+        <article class="polaroid rv">
+          <div class="shot"><img src="trf.jpg" alt="منصة TRF Smart Pricing" loading="lazy"></div>
+          <div class="cap">
+            <div class="cap-top"><h3>TRF Smart Pricing</h3><span class="no">01</span></div>
+            <p class="kind">منصة ويب</p>
+            <p>منصة تسعير للمشاريع المنزلية والصغيرة في السعودية: حاسبة تكاليف وأسعار، متجر جداول إكسل، واشتراكات — بطلب ودفع إلكتروني.</p>
+            <a class="visit" href="https://trfsmart.com" target="_blank" rel="noopener">زيارة المشروع
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+        <article class="polaroid rv">
+          <div class="shot"><img src="zitypay.jpg" alt="منصة ZityPay" loading="lazy"></div>
+          <div class="cap">
+            <div class="cap-top"><h3>ZityPay</h3><span class="no">02</span></div>
+            <p class="kind">منصة وتطبيق</p>
+            <p>منصة اكتشاف المتاجر والعروض في مصر: متاجر ومطاعم وكافيهات بمنيوهات وأسعار محدّثة، وموقع وتطبيق أندرويد.</p>
+            <a class="visit" href="https://zitypay.com" target="_blank" rel="noopener">زيارة المشروع
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+        <article class="polaroid rv">
+          <div class="shot"><img src="nasaq.jpg" alt="استوديو نسق NASAQ" loading="lazy"></div>
+          <div class="cap">
+            <div class="cap-top"><h3>نسق NASAQ</h3><span class="no">03</span></div>
+            <p class="kind">استوديو تصميم</p>
+            <p>استوديو تصميم عربي أولًا: متاجر إلكترونية بهوية العميل الحقيقية ومنتجاته، مع لوحة تحكم وطلب عبر واتساب ودفع سعودي.</p>
+            <a class="visit" href="https://myroehl.com" target="_blank" rel="noopener">زيارة المشروع
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+        <article class="polaroid rv">
+          <div class="shot"><img src="kholud.jpg" alt="متجر شيف خلود" loading="lazy"></div>
+          <div class="cap">
+            <div class="cap-top"><h3>متجر شيف خلود</h3><span class="no">04</span></div>
+            <p class="kind">متجر إلكتروني</p>
+            <p>متجر ساوردو ومخبوزات بهوية العميلة وألوانها وخطها: لوحة تحكم وقاعدة بيانات للمنتجات والأسعار، إضافات ساوردو، وطلب مباشر عبر واتساب.</p>
+            <a class="visit" href="https://kholud.myroehl.com" target="_blank" rel="noopener">زيارة المشروع
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+        <article class="polaroid rv">
+          <div class="shot"><img src="store-model.jpg" alt="نموذج تصميم متجر سعودي" loading="lazy"></div>
+          <div class="cap">
+            <div class="cap-top"><h3>متاجر عملاء في السعودية</h3><span class="no">05</span></div>
+            <p class="kind">متاجر إلكترونية</p>
+            <p>متاجر لعلامات سعودية في الأثاث والمخابز والحلويات: منتجات وأسعار حقيقية، سلة شراء، وطلب مباشر عبر واتساب.</p>
+            <span class="note">الصورة: نموذج تصميم</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- SERVICES -->
-  <section class="services" id="services">
+  <section class="sec cream" id="services">
     <div class="wrap">
-      <h2 class="reveal" data-ar="ماذا أقدّم" data-en="What I do">ماذا أقدّم</h2>
-      <div class="bento-grid">
-        <article class="bento-card reveal"><button type="button" class="bento-head" aria-expanded="false"><span class="ast" aria-hidden="true">✳</span><span class="svc-name" data-ar="متجر إلكتروني كامل" data-en="Complete e-commerce store">متجر إلكتروني كامل</span><span class="bento-plus" aria-hidden="true">+</span></button><div class="bento-body"><div class="bento-body-in"><p class="svc-desc" data-ar="منتجاتك وأسعارك الحقيقية، سلة وطلب ودفع — جاهز للبيع." data-en="Your real products and prices, cart, ordering and payment — ready to sell.">منتجاتك وأسعارك الحقيقية، سلة وطلب ودفع — جاهز للبيع.</p><p class="bento-more" data-ar="تصنيفات ومنتجات بأسعارها وخياراتها، سلة شراء، ولوحة تحكم تدير منها متجرك بنفسك." data-en="Categories and products with their prices and options, a cart, and an admin panel you run yourself.">تصنيفات ومنتجات بأسعارها وخياراتها، سلة شراء، ولوحة تحكم تدير منها متجرك بنفسك.</p><button type="button" class="bento-cta" data-chip-ar="متجر إلكتروني" data-ar="اطلب الخدمة" data-en="Order this service">اطلب الخدمة</button></div></div></article>
-        <article class="bento-card reveal"><button type="button" class="bento-head" aria-expanded="false"><span class="ast" aria-hidden="true">✳</span><span class="svc-name" data-ar="موقع تعريفي" data-en="Business website">موقع تعريفي</span><span class="bento-plus" aria-hidden="true">+</span></button><div class="bento-body"><div class="bento-body-in"><p class="svc-desc" data-ar="حضور يليق بعلامتك ويحوّل الزائر إلى عميل يتواصل معك." data-en="A presence worthy of your brand that turns visitors into enquiries.">حضور يليق بعلامتك ويحوّل الزائر إلى عميل يتواصل معك.</p><p class="bento-more" data-ar="صفحات تعرّف بخدماتك وأعمالك، وزر تواصل واضح، وفتح سريع على الهاتف." data-en="Pages that present your services and work, a clear contact path, and fast loading on mobile.">صفحات تعرّف بخدماتك وأعمالك، وزر تواصل واضح، وفتح سريع على الهاتف.</p><button type="button" class="bento-cta" data-chip-ar="موقع تعريفي" data-ar="اطلب الخدمة" data-en="Order this service">اطلب الخدمة</button></div></div></article>
-        <article class="bento-card reveal"><button type="button" class="bento-head" aria-expanded="false"><span class="ast" aria-hidden="true">✳</span><span class="svc-name" data-ar="منصة / لوحة تحكم" data-en="Platform / dashboard">منصة / لوحة تحكم</span><span class="bento-plus" aria-hidden="true">+</span></button><div class="bento-body"><div class="bento-body-in"><p class="svc-desc" data-ar="تدير منتجاتك وطلباتك ومحتواك بنفسك، بلا اعتماد على أحد." data-en="Manage your products, orders and content yourself — no dependency.">تدير منتجاتك وطلباتك ومحتواك بنفسك، بلا اعتماد على أحد.</p><p class="bento-more" data-ar="صلاحيات وأدوار، إدارة محتوى وطلبات، ومتابعة لشغلك من مكان واحد." data-en="Roles and permissions, content and order management, and your whole operation in one place.">صلاحيات وأدوار، إدارة محتوى وطلبات، ومتابعة لشغلك من مكان واحد.</p><button type="button" class="bento-cta" data-chip-ar="منصة / لوحة تحكم" data-ar="اطلب الخدمة" data-en="Order this service">اطلب الخدمة</button></div></div></article>
-        <article class="bento-card reveal"><button type="button" class="bento-head" aria-expanded="false"><span class="ast" aria-hidden="true">✳</span><span class="svc-name" data-ar="ربط دفع إلكتروني" data-en="Payment integration">ربط دفع إلكتروني</span><span class="bento-plus" aria-hidden="true">+</span></button><div class="bento-body"><div class="bento-body-in"><p class="svc-desc" data-ar="مدى وApple Pay وتمارا وتابي لعملائك في السعودية." data-en="Mada, Apple Pay, Tamara and Tabby for your Saudi customers.">مدى وApple Pay وتمارا وتابي لعملائك في السعودية.</p><p class="bento-more" data-ar="ربط بوابات الدفع السعودية واختبار عملية شراء كاملة قبل الإطلاق." data-en="Connecting Saudi payment gateways and testing a complete purchase before launch.">ربط بوابات الدفع السعودية واختبار عملية شراء كاملة قبل الإطلاق.</p><button type="button" class="bento-cta" data-chip-ar="ربط دفع إلكتروني" data-ar="اطلب الخدمة" data-en="Order this service">اطلب الخدمة</button></div></div></article>
-        <article class="bento-card reveal"><button type="button" class="bento-head" aria-expanded="false"><span class="ast" aria-hidden="true">✳</span><span class="svc-name" data-ar="طلب عبر واتساب" data-en="WhatsApp ordering">طلب عبر واتساب</span><span class="bento-plus" aria-hidden="true">+</span></button><div class="bento-body"><div class="bento-body-in"><p class="svc-desc" data-ar="طلب العميل يصلك رسالة جاهزة بتفاصيله، بلا تعقيد." data-en="The customer's order reaches you as a ready message, no friction.">طلب العميل يصلك رسالة جاهزة بتفاصيله، بلا تعقيد.</p><p class="bento-more" data-ar="رسالة طلب مرتبة فيها المنتجات والكميات والعنوان، تصلك على رقمك مباشرة." data-en="A tidy order message with products, quantities and address, delivered straight to your number.">رسالة طلب مرتبة فيها المنتجات والكميات والعنوان، تصلك على رقمك مباشرة.</p><button type="button" class="bento-cta" data-chip-ar="طلب عبر واتساب" data-ar="اطلب الخدمة" data-en="Order this service">اطلب الخدمة</button></div></div></article>
-        <article class="bento-card reveal"><button type="button" class="bento-head" aria-expanded="false"><span class="ast" aria-hidden="true">✳</span><span class="svc-name" data-ar="إعادة تصميم متجر" data-en="Store redesign">إعادة تصميم متجر</span><span class="bento-plus" aria-hidden="true">+</span></button><div class="bento-body"><div class="bento-body-in"><p class="svc-desc" data-ar="متجرك الحالي بشكل فاخر سريع يفتح بثقة على الهاتف." data-en="Your current store, rebuilt luxurious and fast on mobile.">متجرك الحالي بشكل فاخر سريع يفتح بثقة على الهاتف.</p><p class="bento-more" data-ar="نقل منتجاتك وهويتك كما هي إلى تصميم أسرع وأفخم يليق بعلامتك." data-en="Your products and identity carried over as they are, into a faster, more luxurious design.">نقل منتجاتك وهويتك كما هي إلى تصميم أسرع وأفخم يليق بعلامتك.</p><button type="button" class="bento-cta" data-chip-ar="إعادة تصميم" data-ar="اطلب الخدمة" data-en="Order this service">اطلب الخدمة</button></div></div></article>
+      <div class="sec-head rv">
+        <p class="eyebrow">03 — خدماتي</p>
+        <h2>ماذا<br><span class="it">أقدّم؟</span></h2>
       </div>
+      <div class="svc rv" id="svcList"></div>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="meteors" aria-hidden="true">
-      <span style="--x:88%;--d:0s;--dur:8.5s"></span>
-      <span style="--x:72%;--d:2.6s;--dur:10s"></span>
-      <span style="--x:56%;--d:5.1s;--dur:9s"></span>
-      <span style="--x:96%;--d:4s;--dur:11s"></span>
-      <span style="--x:40%;--d:7.2s;--dur:10.5s"></span>
-      <span style="--x:80%;--d:8.4s;--dur:9.5s"></span>
-    </div>
-    <div class="wrap">
-      <div class="lamp-head reveal">
-        <div class="lamp" aria-hidden="true"><span class="lamp-glow"></span><span class="lamp-cone"></span><span class="lamp-line"></span></div>
-        <h2><span data-ar="لنتحدث" data-en="Let's talk">لنتحدث</span><span class="gold">.</span></h2>
-      </div>
-      <div class="contact-grid">
-        <form id="waForm" novalidate>
-          <div class="field">
-            <label for="fName" data-ar="اسمك" data-en="Your name">اسمك</label>
-            <input type="text" id="fName" autocomplete="name" data-ar-ph="مثال: سارة — مخبز سارة" data-en-ph="e.g. Sara — Sara Bakery" placeholder="مثال: سارة — مخبز سارة">
-          </div>
-          <div class="field">
-            <label for="fDesc" data-ar="ماذا تحتاج؟" data-en="What do you need?">ماذا تحتاج؟</label>
-            <textarea id="fDesc" data-ar-ph="اكتب باختصار عن مشروعك وما تريد بناءه…" data-en-ph="Briefly describe your business and what you want to build…" placeholder="اكتب باختصار عن مشروعك وما تريد بناءه…"></textarea>
-          </div>
-          <div class="field">
-            <label data-ar="اختر الخدمة" data-en="Pick a service">اختر الخدمة</label>
-            <div class="svc-chips" id="svcChips">
-              <button type="button" class="svc-chip" aria-pressed="false" data-ar="متجر إلكتروني" data-en="E-commerce store">متجر إلكتروني</button>
-              <button type="button" class="svc-chip" aria-pressed="false" data-ar="موقع تعريفي" data-en="Business website">موقع تعريفي</button>
-              <button type="button" class="svc-chip" aria-pressed="false" data-ar="منصة / لوحة تحكم" data-en="Platform / dashboard">منصة / لوحة تحكم</button>
-              <button type="button" class="svc-chip" aria-pressed="false" data-ar="إعادة تصميم" data-en="Redesign">إعادة تصميم</button>
-              <button type="button" class="svc-chip" aria-pressed="false" data-ar="ربط دفع إلكتروني" data-en="Payment integration">ربط دفع إلكتروني</button>
-              <button type="button" class="svc-chip" aria-pressed="false" data-ar="طلب عبر واتساب" data-en="WhatsApp ordering">طلب عبر واتساب</button>
-              <button type="button" class="svc-chip" aria-pressed="false" data-ar="شيء آخر" data-en="Something else">شيء آخر</button>
-            </div>
-          </div>
-          <button type="submit" class="wa-send">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
-            <span data-ar="إرسال عبر واتساب" data-en="Send on WhatsApp">إرسال عبر واتساب</span>
-          </button>
-          <p class="form-hint" id="formHint" role="alert"></p>
-        </form>
-        <div class="contact-side">
-          <div class="row"><span class="k" data-ar="مقيم في" data-en="Based in">مقيم في</span><span data-ar="مصر" data-en="Egypt">مصر</span></div>
-          <div class="row"><span class="k" data-ar="أعمل مع" data-en="Working with">أعمل مع</span><span data-ar="علامات في السعودية ومصر" data-en="Brands in Saudi Arabia &amp; Egypt">علامات في السعودية ومصر</span></div>
-          <div class="row"><span class="k">TikTok</span><a href="https://www.tiktok.com/@fareselkersh" target="_blank" rel="noopener" dir="ltr">@fareselkersh</a></div>
-          <div class="row"><span class="k">WhatsApp</span><a href="https://wa.me/201212275273" target="_blank" rel="noopener" dir="ltr">+20 121 227 5273</a></div>
+  <section class="sec contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info rv">
+        <p class="eyebrow">04 — تواصل</p>
+        <h2 style="font-size:clamp(2.6rem,7vw,4.4rem);margin-top:1rem">لنبنِ<br><span class="it">متجرك.</span></h2>
+        <p>اكتب لي ما تحتاجه، وستصلك رسالتك إليّ على واتساب مباشرة — أرد عليك بنفسي.</p>
+        <div class="contact-rows">
+          <a href="https://wa.me/201212275273" target="_blank" rel="noopener"><span class="k">WHATSAPP</span><span class="v" dir="ltr">+20 121 227 5273</span></a>
+          <a href="https://www.tiktok.com/@fareselkersh" target="_blank" rel="noopener"><span class="k">TIKTOK</span><span class="v" dir="ltr">@fareselkersh</span></a>
+          <div class="row"><span class="k">مقيم في</span><span class="v">مصر</span></div>
+          <div class="row"><span class="k">أعمل مع</span><span class="v">علامات في السعودية ومصر</span></div>
         </div>
       </div>
+      <form class="form-card rv" id="waForm">
+        <h3>اطلب <span class="it">خدمة</span></h3>
+        <div class="field">
+          <label for="fName">اسمك</label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="مثال: سارة — متجر حلويات">
+        </div>
+        <div class="field">
+          <label for="fService">ماذا تحتاج؟</label>
+          <select id="fService" name="service">
+            <option>متجر إلكتروني</option>
+            <option>موقع تعريفي</option>
+            <option>منصة / لوحة تحكم</option>
+            <option>إعادة تصميم</option>
+            <option>ربط دفع إلكتروني</option>
+            <option>طلب عبر واتساب</option>
+            <option>شيء آخر</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fMsg">تفاصيل مشروعك</label>
+          <textarea id="fMsg" name="message" placeholder="نشاطك، منتجاتك، ومدينة التوصيل…"></textarea>
+        </div>
+        <button class="btn btn-gold" type="submit">إرسال عبر واتساب
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
+        </button>
+        <p class="form-note">تُفتح محادثة واتساب برسالة جاهزة — لا يُرسل شيء قبل أن تضغط إرسال بنفسك.</p>
+      </form>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="footer-name"><span data-ar="فــارس" data-en="FARES">فــارس</span> <span class="ast">✳</span></div>
-    <div class="footer-row">
-      <span>© <span id="year">2026</span> <span data-ar="فارس" data-en="Fares">فارس</span></span>
-      <span data-ar="متاجر إلكترونية • منصات ويب • منتجات رقمية" data-en="E-commerce stores • Web platforms • Digital products">متاجر إلكترونية • منصات ويب • منتجات رقمية</span>
-      <span data-ar="مقيم في مصر" data-en="Based in Egypt">مقيم في مصر</span>
+  <div class="wrap foot">
+    <span class="big">فارس <span class="it">القرش</span></span>
+    <nav aria-label="روابط التذييل">
+      <a href="#about">عنّي</a><a href="#work">أعمالي</a><a href="#services">خدماتي</a><a href="#contact">تواصل</a><a href="#top">العودة للأعلى ↑</a>
+    </nav>
+    <div class="fine">
+      <span>© 2026 فارس — متاجر إلكترونية · منصات ويب · منتجات رقمية</span>
+      <span>مقيم في مصر — أعمل مع علامات في السعودية ومصر</span>
     </div>
   </div>
 </footer>
 
-<div class="float-btns">
-  <button class="float-btn" id="toTop" type="button" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-  </button>
-  <a class="float-btn wa" href="https://wa.me/201212275273" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
-  </a>
-</div>
+<a class="wa-float" href="https://wa.me/201212275273" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+</a>
 
 <script>
 (function(){
   "use strict";
   var WA = "201212275273";
-  var lang = "ar";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* safety: without IntersectionObserver (older WebKit) nothing stays hidden */
-  if (!("IntersectionObserver" in window)) {
-    window.IntersectionObserver = function(cb){
-      this.observe = function(el){ cb([{ isIntersecting: true, target: el }]); };
-      this.unobserve = function(){};
-      this.disconnect = function(){};
-    };
-  }
 
-  /* marquee content */
-  var mq = document.getElementById("mqTrack");
-  var chunk = "";
-  for (var i = 0; i < 4; i++) chunk += '<span>SELECTED WORK <span class="ast">✳</span> أعمال مختارة <span class="ast">✳</span></span>';
-  mq.innerHTML = chunk + chunk;
+  /* marquee: duplicate track for seamless loop */
+  var mq = document.getElementById("marquee");
+  mq.innerHTML += mq.innerHTML;
 
-  /* language toggle */
-  var toggle = document.getElementById("langToggle");
-  function setLang(next){
-    lang = next;
-    var html = document.documentElement;
-    html.lang = next;
-    html.dir = next === "ar" ? "rtl" : "ltr";
-    document.querySelectorAll("[data-ar]").forEach(function(el){ el.textContent = el.dataset[next]; });
-    document.querySelectorAll("[data-ar-html]").forEach(function(el){ el.innerHTML = el.dataset[next + "Html"]; });
-    document.querySelectorAll("[data-ar-ph]").forEach(function(el){ el.placeholder = el.dataset[next + "Ph"]; });
-    document.querySelectorAll("[data-ar-alt]").forEach(function(el){ el.alt = el.dataset[next + "Alt"]; });
-    toggle.textContent = next === "ar" ? "EN" : "عربي";
-    document.title = next === "ar"
-      ? "فارس — متاجر إلكترونية ومنصات ويب | Fares Portfolio"
-      : "Fares — E-commerce Stores & Web Platforms | فارس";
-    try { localStorage.setItem("fares-lang", next); } catch(e){}
-  }
-  toggle.addEventListener("click", function(){ setLang(lang === "ar" ? "en" : "ar"); });
-  try { var saved = localStorage.getItem("fares-lang"); if (saved === "en") setLang("en"); } catch(e){}
-
-  /* header + toTop visibility, scrollspy */
-  var header = document.getElementById("siteHeader");
-  var toTop = document.getElementById("toTop");
-  var hero = document.getElementById("hero");
-  function onScroll(){
-    var y = window.scrollY;
-    header.classList.toggle("show", y > hero.offsetHeight * 0.72);
-    toTop.classList.toggle("show", y > window.innerHeight * 1.2);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  toTop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); });
-
-  var navLinks = {};
-  document.querySelectorAll("nav a").forEach(function(a){ navLinks[a.getAttribute("href").slice(1)] = a; });
-  var spy = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting) {
-        Object.values(navLinks).forEach(function(a){ a.classList.remove("active"); });
-        if (navLinks[e.target.id]) navLinks[e.target.id].classList.add("active");
-      }
+  /* services accordion (real copy from current portfolio) */
+  var services = [
+    ["متجر إلكتروني كامل","منتجاتك وأسعارك الحقيقية، سلة وطلب ودفع — جاهز للبيع. تصنيفات ومنتجات بأسعارها وخياراتها، سلة شراء، ولوحة تحكم تدير منها متجرك بنفسك."],
+    ["موقع تعريفي","حضور يليق بعلامتك ويحوّل الزائر إلى عميل يتواصل معك. صفحات تعرّف بخدماتك وأعمالك، وزر تواصل واضح، وفتح سريع على الهاتف."],
+    ["منصة / لوحة تحكم","تدير منتجاتك وطلباتك ومحتواك بنفسك، بلا اعتماد على أحد. صلاحيات وأدوار، إدارة محتوى وطلبات، ومتابعة لشغلك من مكان واحد."],
+    ["ربط دفع إلكتروني","مدى وApple Pay وتمارا وتابي لعملائك في السعودية. ربط بوابات الدفع السعودية واختبار عملية شراء كاملة قبل الإطلاق."],
+    ["طلب عبر واتساب","طلب العميل يصلك رسالة جاهزة بتفاصيله، بلا تعقيد. رسالة طلب مرتبة فيها المنتجات والكميات والعنوان، تصلك على رقمك مباشرة."],
+    ["إعادة تصميم متجر","متجرك الحالي بشكل فاخر سريع يفتح بثقة على الهاتف. نقل منتجاتك وهويتك كما هي إلى تصميم أسرع وأفخم يليق بعلامتك."]
+  ];
+  var list = document.getElementById("svcList");
+  services.forEach(function(s, i){
+    var item = document.createElement("div"); item.className = "svc-item";
+    var num = ("0" + (i + 1)).slice(-2);
+    item.innerHTML =
+      '<button class="svc-btn" type="button" aria-expanded="false">' +
+        '<span class="num">' + num + '</span><h3>' + s[0] + '</h3>' +
+        '<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>' +
+      '</button>' +
+      '<div class="svc-panel"><div class="inner"><p>' + s[1] + '</p>' +
+      '<a href="https://wa.me/' + WA + '?text=' + encodeURIComponent("السلام عليكم، أحتاج خدمة: " + s[0]) + '" target="_blank" rel="noopener">اطلب الخدمة</a>' +
+      '</div></div>';
+    list.appendChild(item);
+  });
+  list.addEventListener("click", function(e){
+    var btn = e.target.closest(".svc-btn"); if(!btn) return;
+    var item = btn.parentElement, panel = item.querySelector(".svc-panel");
+    var open = item.classList.contains("open");
+    list.querySelectorAll(".svc-item.open").forEach(function(o){
+      o.classList.remove("open");
+      o.querySelector(".svc-panel").style.maxHeight = "0px";
+      o.querySelector(".svc-btn").setAttribute("aria-expanded","false");
     });
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  ["about","work","experience","services","contact"].forEach(function(id){
-    var el = document.getElementById(id); if (el) spy.observe(el);
+    if(!open){
+      item.classList.add("open");
+      panel.style.maxHeight = panel.scrollHeight + "px";
+      btn.setAttribute("aria-expanded","true");
+    }
   });
 
-  /* reveals */
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.05, rootMargin: "0px 0px -4% 0px" });
-  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
-  /* safety: never leave content hidden if IO does not fire (older WebKit) */
-  function revealCheck(){
-    document.querySelectorAll(".reveal:not(.in)").forEach(function(el){
-      var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.96 && r.bottom > 0) el.classList.add("in");
-    });
-  }
-  window.addEventListener("scroll", revealCheck, { passive: true });
-  window.addEventListener("resize", revealCheck);
-  revealCheck();
-  setTimeout(revealCheck, 600);
-  setTimeout(revealCheck, 2500);
-
-  /* salam scroll story: greeting rises/scales in, cards rise, then fan opens */
-  var salam = document.getElementById("salam");
-  function clamp01(v){ return Math.max(0, Math.min(1, v)); }
-  function smooth(v){ return v * v * (3 - 2 * v); }
-  var salamTick = false;
-  function salamUpdate(){
-    salamTick = false;
-    if (reduced) {
-      salam.style.setProperty("--b", 1);
-      salam.style.setProperty("--ci", 1);
-      salam.style.setProperty("--p", 1);
-      return;
-    }
-    var vh = window.innerHeight;
-    var r = salam.getBoundingClientRect();
-    var sticky = salam.firstElementChild;
-    var off = sticky ? parseFloat(getComputedStyle(sticky).top) || 0 : 0;
-    var h = r.height - (sticky ? sticky.offsetHeight : vh);
-    var p = clamp01((off - r.top) / h);
-    var e = clamp01((vh - r.top) / vh);
-    salam.style.setProperty("--b", smooth(clamp01((e - .15) / .85)).toFixed(3));
-    salam.style.setProperty("--ci", smooth(clamp01((p - .12) / .4)).toFixed(3));
-    salam.style.setProperty("--p", (0.62 * smooth(clamp01((p - .42) / .58))).toFixed(3));
-  }
-  window.addEventListener("scroll", function(){
-    if (!salamTick) { salamTick = true; requestAnimationFrame(salamUpdate); }
-  }, { passive: true });
-  window.addEventListener("resize", salamUpdate);
-  salamUpdate();
-
-  /* work item activation at viewport centre */
-  var workIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ e.target.classList.toggle("active", e.isIntersecting); });
-  }, { rootMargin: "-42% 0px -42% 0px" });
-  document.querySelectorAll(".work-item").forEach(function(el){ workIO.observe(el); });
-
-  /* service chips (single-select) */
-  var chips = Array.prototype.slice.call(document.querySelectorAll(".svc-chip"));
-  chips.forEach(function(chip){
-    chip.addEventListener("click", function(){
-      var was = chip.getAttribute("aria-pressed") === "true";
-      chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
-      chip.setAttribute("aria-pressed", was ? "false" : "true");
-    });
+  /* mobile menu */
+  var burger = document.getElementById("burger"), menu = document.getElementById("mobileMenu");
+  burger.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
+  });
+  menu.addEventListener("click", function(e){
+    if(e.target.closest("a")){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }
   });
 
-  /* WhatsApp form */
-  function buildWaUrl(){
-    var name = document.getElementById("fName").value.trim();
-    var desc = document.getElementById("fDesc").value.trim();
-    var sel = chips.filter(function(c){ return c.getAttribute("aria-pressed") === "true"; })[0];
-    var svc = sel ? sel.dataset[lang] : "";
-    var lines = lang === "ar"
-      ? ["السلام عليكم فارس، أنا " + name + ".", svc ? "أحتاج: " + svc : "", desc]
-      : ["Hello Fares, I'm " + name + ".", svc ? "I need: " + svc : "", desc];
-    var msg = lines.filter(Boolean).join("\n");
-    return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+  /* reveal on scroll + failsafe */
+  var rvs = document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, {threshold:.12});
+    rvs.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ rvs.forEach(function(el){ el.classList.add("in"); }); }, 2600);
+  } else {
+    rvs.forEach(function(el){ el.classList.add("in"); });
   }
-  window.__buildWaUrl = buildWaUrl; /* for verification only */
-  document.getElementById("waForm").addEventListener("submit", function(ev){
-    ev.preventDefault();
-    var name = document.getElementById("fName").value.trim();
-    var desc = document.getElementById("fDesc").value.trim();
-    var hint = document.getElementById("formHint");
-    if (!name || !desc) {
-      hint.textContent = lang === "ar"
-        ? "اكتب اسمك ووصفًا مختصرًا لما تحتاجه، ثم أرسل."
-        : "Please add your name and a short description, then send.";
-      return;
-    }
-    hint.textContent = "";
-    window.open(buildWaUrl(), "_blank", "noopener");
-  });
 
-
-  /* ---------- مكونات 3D: spotlight navbar ---------- */
-  (function(){
-    var spotRaf = null, lastAmb = null;
-    function ambience(){
-      var a = header.querySelector("nav a.active") || header.querySelector("nav a");
-      if (!a) return;
-      var hr = header.getBoundingClientRect(), ar = a.getBoundingClientRect();
-      var x = Math.round(ar.left - hr.left + ar.width / 2);
-      if (x !== lastAmb) { lastAmb = x; header.style.setProperty("--amb-x", x + "px"); }
-    }
-    header.addEventListener("pointermove", function(e){
-      if (spotRaf) return;
-      spotRaf = requestAnimationFrame(function(){
-        spotRaf = null;
-        var r = header.getBoundingClientRect();
-        header.style.setProperty("--spot-x", Math.round(e.clientX - r.left) + "px");
-        header.classList.add("spot-on");
-      });
-    }, { passive: true });
-    header.addEventListener("pointerleave", function(){
-      header.classList.remove("spot-on");
-      var a = header.querySelector("nav a.active");
-      if (a) {
-        var hr = header.getBoundingClientRect(), ar = a.getBoundingClientRect();
-        header.style.setProperty("--spot-x", Math.round(ar.left - hr.left + ar.width / 2) + "px");
-      }
-    });
-    window.addEventListener("scroll", ambience, { passive: true });
-    new MutationObserver(ambience).observe(header.querySelector("nav"), { attributes: true, subtree: true, attributeFilter: ["class"] });
-    window.addEventListener("resize", function(){ lastAmb = null; ambience(); });
-    toggle.addEventListener("click", function(){ setTimeout(function(){ lastAmb = null; ambience(); }, 60); });
-    ambience();
-  })();
-
-  /* ---------- مكونات 3D: expandable bento services ---------- */
-  (function(){
-    var cards = Array.prototype.slice.call(document.querySelectorAll(".bento-card"));
-    var fineHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    var pinned = null;
-    function expand(card){
-      cards.forEach(function(c){
-        var on = c === card;
-        c.classList.toggle("expanded", on);
-        c.querySelector(".bento-head").setAttribute("aria-expanded", on ? "true" : "false");
-      });
-    }
-    function collapseAll(){
-      cards.forEach(function(c){
-        c.classList.remove("expanded");
-        c.querySelector(".bento-head").setAttribute("aria-expanded", "false");
-      });
-    }
-    cards.forEach(function(card){
-      var head = card.querySelector(".bento-head");
-      head.addEventListener("click", function(){
-        if (card.classList.contains("expanded") && pinned === card) { pinned = null; collapseAll(); }
-        else { pinned = card; expand(card); }
-      });
-      if (fineHover) {
-        card.addEventListener("mouseenter", function(){ expand(card); });
-        card.addEventListener("mouseleave", function(){
-          if (pinned && pinned !== card) expand(pinned);
-          else if (!pinned) collapseAll();
-        });
-      }
-      var cta = card.querySelector(".bento-cta");
-      cta.addEventListener("click", function(){
-        var target = chips.filter(function(c){ return c.dataset.ar === cta.dataset.chipAr; })[0];
-        if (target) {
-          chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
-          target.setAttribute("aria-pressed", "true");
+  /* active nav link */
+  var links = document.querySelectorAll(".pill-nav a, .mobile-menu a");
+  var secs = ["top","about","work","services","contact"].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if("IntersectionObserver" in window){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
         }
-        document.getElementById("contact").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-        setTimeout(function(){ document.getElementById("fName").focus({ preventScroll: true }); }, reduced ? 60 : 750);
       });
-    });
-    if (cards.length) { pinned = cards[0]; expand(cards[0]); }
-    window.__bentoState = function(){
-      return cards.map(function(c){ return c.classList.contains("expanded"); });
-    };
-  })();
+    }, {rootMargin:"-40% 0px -55% 0px"});
+    secs.forEach(function(s){ io2.observe(s); });
+  }
 
-
-  /* ---------- Aceternity-style: 3D card tilt (work previews) ---------- */
-  (function(){
-    if (reduced) return;
-    document.querySelectorAll(".work-preview").forEach(function(card){
-      var raf = null, lastEvent = null;
-      function apply(){
-        raf = null;
-        if (!lastEvent) return;
-        var r = card.getBoundingClientRect();
-        var px = (lastEvent.clientX - r.left) / r.width;
-        var py = (lastEvent.clientY - r.top) / r.height;
-        px = Math.max(0, Math.min(1, px));
-        py = Math.max(0, Math.min(1, py));
-        var max = lastEvent.pointerType === "touch" ? 5 : 8;
-        var ry = (px - .5) * max * 2;
-        var rx = (.5 - py) * max * 2;
-        card.style.transform = "perspective(1100px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) scale(1.012)";
-        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-        card.style.setProperty("--px", ((px - .5) * -10).toFixed(1) + "px");
-        card.style.setProperty("--py", ((py - .5) * -8).toFixed(1) + "px");
-      }
-      function move(e){
-        lastEvent = e;
-        card.classList.add("tilting");
-        if (!raf) raf = requestAnimationFrame(apply);
-      }
-      function reset(){
-        lastEvent = null;
-        card.classList.remove("tilting");
-        card.style.transform = "";
-      }
-      card.addEventListener("pointermove", move, { passive: true });
-      card.addEventListener("pointerdown", move, { passive: true });
-      card.addEventListener("pointerleave", reset);
-      card.addEventListener("pointerup", function(e){ if (e.pointerType === "touch") reset(); });
-      card.addEventListener("pointercancel", reset);
-    });
-    window.__tiltReady = true;
-  })();
-
-  document.getElementById("year").textContent = new Date().getFullYear();
+  /* contact form -> WhatsApp */
+  document.getElementById("waForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var svc = document.getElementById("fService").value;
+    var msg = document.getElementById("fMsg").value.trim();
+    var text = "السلام عليكم فارس، أنا " + (name || "—") + ".\nأحتاج: " + svc + (msg ? "\n" + msg : "");
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
 })();
 </script>
 </body>
